@@ -1,0 +1,20 @@
+{
+ "name": "GTA 6 100% plan",
+ "short_name": "GTA 6 plan",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#07393d",
+ "theme_color": "#052b2e",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
