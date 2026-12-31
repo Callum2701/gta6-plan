@@ -25,6 +25,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(U))}catch{}};
 const sk=p=>'m-'+(p[11]||p[0]);
 const st=p=>p[8]?PLAN.raw(p[8]):PLAN.v(sk(p))||(p[11]?PLAN.v('m-'+p[0]):0);
 const maybe=p=>p[9]&4;
+// once 10 No Flusher tags are scanned the game will not let you scan the other 5
+const tag=p=>p[0].startsWith('J-waink_no_flusher'),dead=p=>tag(p)&&!st(p)&&P.filter(x=>tag(x)&&st(x)).length>=10;
 const JX='https://jeanropke.github.io/GTAVIMap/?marker=';
 const X=p=>p[2]/10,Y=p=>p[3]/10;
 const line=p=>C[p[1]][5];
@@ -135,9 +137,9 @@ function preset(k,quiet){U.pre=k;extra=[];const by=l=>C.filter(c=>l.includes(c[0
  U.show=k==='left'?C.filter(c=>c[2]===0&&!finished(c)&&c[0]!=='animal').map(c=>c[0]):k==='all'?C.map(c=>c[0]):k==='job'?[]:by(SETS[k]);
  if(!quiet){q='';save();paint();body()}}
 function nowPins(){const n=PLAN.now();if(!n)return[];const g=D.go[n.id]||D.go[n.k]&&!PLAN.isPlace(n.id)&&D.go[n.k];
- if(g)return g.map(i=>P[byId.get(i)]);if(n.k&&lineCats[n.k]&&!PLAN.isPlace(n.id))return P.filter(p=>lineCats[n.k].includes(p[1])&&!st(p)&&!maybe(p));const H=HELP[n.id]||HELP[n.k];if(H&&!PLAN.isPlace(n.id))return P.filter(p=>H.includes(C[p[1]][0])&&!st(p)&&(!/^s-open/.test(n.id)||p[4].startsWith(/gell/.test(n.id)?'Gellhorn':'Ambrosia')));return[]}
+ if(g)return g.map(i=>P[byId.get(i)]);if(n.k&&lineCats[n.k]&&!PLAN.isPlace(n.id))return P.filter(p=>lineCats[n.k].includes(p[1])&&!st(p)&&!maybe(p)&&!dead(p));const H=HELP[n.id]||HELP[n.k];if(H&&!PLAN.isPlace(n.id))return P.filter(p=>H.includes(C[p[1]][0])&&!st(p)&&(!/^s-open/.test(n.id)||p[4].startsWith(/gell/.test(n.id)?'Gellhorn':'Ambrosia')));return[]}
 // every spot left for the job you are on
-function jobPins(){const n=PLAN.now(),l=nowPins();if(n?.k&&lineCats[n.k]&&l.length<5){const s=new Set(l);return l.concat(P.filter(p=>lineCats[n.k].includes(p[1])&&!st(p)&&!maybe(p)&&!s.has(p)))}return l}
+function jobPins(){const n=PLAN.now(),l=nowPins();if(n?.k&&lineCats[n.k]&&l.length<5){const s=new Set(l);return l.concat(P.filter(p=>lineCats[n.k].includes(p[1])&&!st(p)&&!maybe(p)&&!dead(p)&&!s.has(p)))}return l}
 // jobs with no single spot: which kinds of pin help
 const HELP=Object.fromEntries(Object.entries({water:'c-underwater-discoveries',"water treasure doub wreck":'c-underwater-treasures c-black-hole-wrecks',waink:'c-waink-locations t-you-wainker',sky:'c-skyscrapers',heli:'c-helipad-flyovers',animal:'c-zoologist',civic:'c-cop-car-theft c-cop-weapon-theft c-cop-tow',mod:'c-serious-modder',stick:'c-grocery-shopper t-retail-therapy',shop:'c-well-groomed',gym:'s-go-to-the-gym-with-jason-and-lucia-each-game-day c-balanced-workout c-strength-regime c-cardio-regime',range:'c-marksman c-pro-marksman t-the-shootist',"bret hunt":'c-legendary-hunter t-don-t-touch-my-deck',hunt:'c-hunting-spree',hoops:'c-basketball-rookie c-basketball-streak c-basketball-tour c-basketball-pro',golf:'c-golf-rookie c-golf-pro',pool:'c-pool-streak c-triple-bank',"spray mod":'c-carjacking c-carjacking-spree c-carjacking-pro t-on-the-spot',guns:'c-stylishly-armed c-heavily-armed',"fishes fish":'c-big-fish',drone:'t-top-fun',"stunt bridge knife":'t-cunning-stunts',gang:'t-pest-control t-gunslinger',bank:'t-maximum-withdrawal',race:'c-winning-streak c-rally-winner s-open-gellhorn-international-raceway s-open-ambrosia-raceway',card:'c-collectible-cards cards'}).flatMap(([k,v])=>v.split(' ').map(x=>[x,k.split(' ')])));
 let vis=[],extra=[];
@@ -147,7 +149,7 @@ function visible(){
  const s=new Set(U.show),a=C.map(c=>s.has(c[0])),keep=new Set([...U.route,...extra.map(p=>p[0])]);
  return P.filter(p=>keep.has(p[0])||a[p[1]]&&!(U.hide&&st(p)))}
 function paint(){
- if(!map)return;vis=visible();
+ if(!map)return;vis=visible();if(!q)vis=vis.filter(p=>!dead(p)||extra.includes(p));
  const np=nowPins(),top=new Set(np.length<5?np:[]);
  const f=vis.map(p=>{const d=st(p)>0;return feat('Point',ll(X(p),Y(p)),{u:!!maybe(p),id:byId.get(p[0]),i:(d?'d':'k')+p[1],n:p[4],s:top.has(p)?3:d?0:C[p[1]][2]===0?2:1})});
  map.getSource('pins').setData(fc(f));map.getSource('heat').setData(fc(U.heat?f:[]));
@@ -179,9 +181,9 @@ function card(){
  const inR=U.route.includes(p[0]);
  const place=C[p[1]][0]==='place'||['landmark','bus','trans','civic','fuel','atm','shop','guns','food','tech','spray'].includes(c[0]);
  m.innerHTML=`<button class="x" data-m="x" aria-label="Close">&times;</button>${p[9]&2?`<a class="ph" href="${PX}${p[0]}/" target="_blank" rel="noopener"><img src="https://gta6.fbritoferreira.com/screenshots/${Ph[p[0]]||'gta6-'+p[0]+'.webp'}" alt="What this spot looks like in the game" onerror="this.parentNode.remove()"></a>`:''}<h3>${esc(p[4])}</h3><p class="soft">${esc(c[1])}, ${esc((PLAN.isPlace(p[8])&&PLAN.area(p[8])||areaOf(p)).replace(/^Near/,'near'))}${p[9]&1?'. Ultimate Edition':''}</p>
- ${p[5]?`<p>${p[5].split(/;\s*/).map(esc).join('<br>')}</p>`:''}${note&&note!==p[5]?`<p><b>In your plan:</b> ${esc(note)}</p>`:''}${maybe(p)?'<p><b>Not confirmed.</b> Players reported this one, but it is not in the list from the game files. It may be a double, so do the others first.</p>':''}${p[13]>=0?PLAN.code(D.codes[p[13]]):''}${NOTE[c[0]]?`<p class="soft">${esc(NOTE[c[0]])}</p>`:''}
+ ${p[5]?`<p>${p[5].split(/;\s*/).map(esc).join('<br>')}</p>`:''}${note&&note!==p[5]?`<p><b>In your plan:</b> ${esc(note)}</p>`:''}${dead(p)?'<p><b>You can skip this one.</b> You have 10 No Flusher tags, so the game will not let you scan it.</p>':''}${maybe(p)?'<p><b>Not confirmed.</b> Players reported this one, but it is not in the list from the game files. It may be a double, so do the others first.</p>':''}${p[13]>=0?PLAN.code(D.codes[p[13]]):''}${NOTE[c[0]]?`<p class="soft">${esc(NOTE[c[0]])}</p>`:''}
  ${L?`<p><b>${esc(L[1])}: ${PLAN.val(k)} of ${L[2]}</b>${fin?'. Finished for 100%':''}${c[0]==='range'?` <button class="btn" data-m="less" aria-label="One less">&minus;</button> <button class="btn" data-m="more" aria-label="One more">+</button>`:''}</p>`:''}
- <div class="row">${place&&!s?'':s?`<button class="btn" data-m="un">${s===2?'Had it already':'Got it'}. Undo this</button>`:c[0]==='range'?`<button class="main" data-m="had">Got it</button>`:`<button class="main" data-m="got">Got it${cnt&&!fin?', add 1':''}</button>${cnt?'<button class="btn" data-m="had">Had it already</button>':''}`}<button class="btn" data-m="r">${inR?'Remove from route':'Add to route'}</button></div>
+ <div class="row">${(place&&!s)||dead(p)?'':s?`<button class="btn" data-m="un">${s===2?'Had it already':'Got it'}. Undo this</button>`:c[0]==='range'?`<button class="main" data-m="had">Got it</button>`:`<button class="main" data-m="got">Got it${cnt&&!fin?', add 1':''}</button>${cnt?'<button class="btn" data-m="had">Had it already</button>':''}`}<button class="btn" data-m="r">${inR?'Remove from route':'Add to route'}</button></div>
  <p>${p[12]?`<a href="${JX}${p[12]}" target="_blank" rel="noopener">See it on GTAVIMap</a>`:''}</p>
  ${many.length>1?`<div class="many"><button data-m="prev" aria-label="Previous">&larr;</button>${i+1} of ${many.length} on this spot<button data-m="nxt" aria-label="Next">&rarr;</button></div>`:''}`;
 }
@@ -191,9 +193,9 @@ function catCount(c){const k=c[5];if(k&&!['stunt','mags','style'].includes(k)&&P
 let done=[],openCat='',more=0;
 // everything of one type, to pick from. Pins that share a tick are one line, at the nearest spot
 function catList(c){const h=here(),b=new Map();for(const p of P)if(p[1]===c.i){const k=sk(p),d=dist(p,...h),o=b.get(k);if(!o||d<o[0])b.set(k,[d,p])}
- const az=U.sort==='az',l=[...b.values()].sort((x,y)=>(st(x[1])>0)-(st(y[1])>0)||(maybe(x[1])?1:0)-(maybe(y[1])?1:0)||(az?x[1][4].localeCompare(y[1][4],'en',{numeric:true}):0)||x[0]-y[0]),n=50+more,left=l.filter(a=>!st(a[1])).length;
- return`<div class="cl"><div class="row"><button class="btn${az?'':' on'}" data-so="near">Nearest</button><button class="btn${az?' on':''}" data-so="az">A to Z</button><button class="lnk" data-only="${c[0]}">Only these on map</button></div><p class="soft">${nf(left)} left to do${l.length>left?', '+nf(l.length-left)+' done':''}. Tap one to go to it.</p>${l.slice(0,n).map(a=>listItem(a[1],h)).join('')}${l.length>n?`<button class="lnk" data-m="more50">Show more (${nf(l.length-n)} not shown)</button>`:''}${c[0]==='model'&&D.nospot.length?`<p class="soft">Also missing, with no known spot yet: ${esc(D.nospot.join(', '))}. You only need 200, so skip these.</p>`:''}</div>`}
-const listItem=(p,h)=>`<button class="li" data-p="${byId.get(p[0])}">${icon(C[p[1]])}<span>${esc(p[4])}<small>${st(p)?'Done. ':maybe(p)?'Not confirmed. ':''}${esc(PLAN.isPlace(p[8])&&PLAN.area(p[8])||areaOf(p))}</small></span><small>${h?miles(dist(p,...h)):''}</small></button>`;
+ const az=U.sort==='az',l=[...b.values()].sort((x,y)=>(st(x[1])>0||dead(x[1]))-(st(y[1])>0||dead(y[1]))||(maybe(x[1])?1:0)-(maybe(y[1])?1:0)||(az?x[1][4].localeCompare(y[1][4],'en',{numeric:true}):0)||x[0]-y[0]),n=50+more,gone=l.filter(a=>dead(a[1])).length,left=l.filter(a=>!st(a[1])).length-gone;
+ return`<div class="cl"><div class="row"><button class="btn${az?'':' on'}" data-so="near">Nearest</button><button class="btn${az?' on':''}" data-so="az">A to Z</button><button class="lnk" data-only="${c[0]}">Only these on map</button></div><p class="soft">${nf(left)} left to do${l.length>left+gone?', '+nf(l.length-left-gone)+' done':''}${gone?', '+gone+' you can skip':''}. Tap one to go to it.</p>${l.slice(0,n).map(a=>listItem(a[1],h)).join('')}${l.length>n?`<button class="lnk" data-m="more50">Show more (${nf(l.length-n)} not shown)</button>`:''}${c[0]==='model'&&D.nospot.length?`<p class="soft">Also missing, with no known spot yet: ${esc(D.nospot.join(', '))}. You only need 200, so skip these.</p>`:''}</div>`}
+const listItem=(p,h)=>`<button class="li" data-p="${byId.get(p[0])}">${icon(C[p[1]])}<span>${esc(p[4])}<small>${st(p)?'Done. ':dead(p)?'Skip, cannot be scanned. ':maybe(p)?'Not confirmed. ':''}${esc(PLAN.isPlace(p[8])&&PLAN.area(p[8])||areaOf(p))}</small></span><small>${h?miles(dist(p,...h)):''}</small></button>`;
 function body(keep){
  const b=$('#mb'),y=b.scrollTop,foc=document.activeElement?.id;
  for(const t of box.querySelectorAll('[data-tab]'))t.setAttribute('aria-selected',!q&&t.dataset.tab===tab);$('#qx').hidden=!q;
