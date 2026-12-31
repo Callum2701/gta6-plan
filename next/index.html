@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GTA 6 100% plan</title>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#180a28"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
-<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="style.css?v=4cc30316"></head><body>
 <div id="map"></div>
 <main id="sheet" tabindex="-1" hidden><button id="shx" aria-label="Close and go back to the map">&times;</button>
 <section id="v-plan"><h2>All stages</h2><p class="soft">You do not need this list to play. The Next step box on the map works through it for you. Open a stage if you want to see or fix what is ticked.</p><div id="stages"></div></section>
@@ -386,7 +386,7 @@ $('#rs').onclick=()=>{if(!ready)return;const t=prompt('Paste your backup here');
 const now=()=>{const wi=(V['u-now']||0)-1,W=WT[wi]&&!on(WT[wi][0])?WT[wi]:null;if(W)return{id:W[0]};const c=pick();return c?{id:c.j.id,k:c.j.k}:null};
 self.PLAN={raw,mark,mk,val,now,ok,bump,line:k=>LM.get(k),v:id=>V[id]||0,isPlace:id=>PM.has(id),pct:()=>$('#sign').textContent,ready:()=>ready,area:id=>{const o=PM.get(id);return o?AR[o.a]:''},note:id=>TM.get(id)?.w||'',name:nm,code};
 const PAGES=['list','challenges','trophies','areas','plan','cheats'];
-import('./map.js').then(x=>x.start($('#map'))).then(()=>GMAP.open(/^#map\//.test(location.hash)?location.hash.slice(5):'')).catch(e=>{console.error(e);$('#map').innerHTML='<p class="mload">The map did not load. Check your connection, then refresh the page.</p>'});
+import('./map.js?v=4cc30316').then(x=>x.start($('#map'))).then(()=>GMAP.open(/^#map\//.test(location.hash)?location.hash.slice(5):'')).catch(e=>{console.error(e);$('#map').innerHTML='<p class="mload">The map did not load. Check your connection, then refresh the page.</p>'});
 $('#map').innerHTML='<p class="mload">Loading the map</p>';
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'',sh=$('#sheet');sh.hidden=!p;
  for(const s of document.querySelectorAll('#sheet>section'))s.hidden=s.id!=='v-'+p;

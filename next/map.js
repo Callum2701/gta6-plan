@@ -38,7 +38,7 @@ const here=()=>U.me||un(map.getCenter());
 
 export async function start(el){
  box=el;PLAN=self.PLAN;
- const get=n=>fetch(n).then(r=>{if(!r.ok)throw Error(n);return r.json()});
+ const get=n=>fetch(n,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(n);return r.json()});
  [D,B,Wd,Ph]=await Promise.all([get('map-data.json'),get('map-base.json'),get('world.json'),get('photos.json')]);
  try{await Promise.all([document.fonts.load('16px MapSans'),document.fonts.load('800 16px Vice')])}catch{}
  try{const o=JSON.parse(localStorage.getItem('gta6planmap'));if(o&&!localStorage.getItem(KEY))for(const k of['me','own','route'])if(o[k])U[k]=o[k];Object.assign(U,JSON.parse(localStorage.getItem(KEY)))}catch{}
