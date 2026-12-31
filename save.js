@@ -43,8 +43,8 @@ document.addEventListener('click',async e=>{const k=e.target.closest('[data-as]'
  if(k==='open')return state==='paused'?(open(),undefined):open();if(k==='x')return $('#asd').close();
  if(k==='pick')return pick();if(k==='resume')return resume();
  try{
-  if(k==='load'){const f=found;await old(PLAN.dump());if(!PLAN.restore(f.t))throw Error('not a save');found=null;await write();body()}
-  if(k==='keep'){await old(found.t);found=null;await write();body()}
+  if(k==='load'){const f=found;await old(PLAN.dump());if(!PLAN.restore(f.t))throw Error('not a save');found=null;paint();await write();body()}
+  if(k==='keep'){await old(found.t);found=null;paint();await write();body()}
   if(k==='file'){const[h]=await showOpenFilePicker({startIn:dir,types:[{description:'GTA 6 ticks',accept:{'application/json':['.json']}}]}),t=await(await h.getFile()).text();JSON.parse(t);await old(PLAN.dump());if(PLAN.restore(t)){await write();$('#asd').close()}}
  }catch(x){if(x.name!=='AbortError'){console.error(x);alert('That did not work. Nothing was changed.')}}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='on'){clearTimeout(timer);write()}});
