@@ -31,6 +31,16 @@ const JX='https://jeanropke.github.io/GTAVIMap/?marker=';
 const X=p=>p[2]/10,Y=p=>p[3]/10;
 const line=p=>C[p[1]][5];
 const mark=(p,m)=>p[8]?PLAN.mark(p[8],m):PLAN.mk(!m&&p[11]&&!PLAN.v(sk(p))?'m-'+p[0]:sk(p),m,line(p));
+// where you are: moves to each spot you tick off, and undo moves it back
+const was=[];
+function where(id,f=U.me){const l=(D.go[id]||[]).map(i=>P[byId.get(i)]).filter(Boolean),a=l.length?l:P.filter(p=>p[8]===id);if(!a.length)return null;const p=f?a.reduce((x,y)=>dist(x,...f)<=dist(y,...f)?x:y):a[0];return[X(p),Y(p)]}
+function away(id){const w=U.me&&where(id);return w?', about '+miles(Math.hypot(w[0]-U.me[0],w[1]-U.me[1]))+' away':''}
+function moveMe(w){was.push([PLAN.undos(),U.me]);U.me=w;meMark();save()}
+function back(n){while(was.length&&was.at(-1)[0]>=n){U.me=was.pop()[1];meMark();save()}}
+function placed(){save();if(U.route.length)drawRoute();PLAN.repaint()}
+// after a pin is ticked, open the closest one left of whatever you are doing
+function onward(p){if(U.pre==='job'&&tab==='next'&&PLAN.isPlace(PLAN.now()?.id))return;const h=[X(p),Y(p)],l=(U.pre==='job'&&!q?jobPins():visible()).filter(x=>x!==p&&!st(x)&&!maybe(x)&&!dead(x)&&C[x[1]][0]!=='place'&&(U.pre!=='all'||q||C[x[1]][2]===0)&&(tab!=='find'||!openCat||q||openCat!==C[p[1]][0]||x[1]===p[1]));
+ if(!l.length)return;const n=l.reduce((a,b)=>dist(a,...h)<=dist(b,...h)?a:b);fly(n);select(n)}
 const areaOf=p=>D.areas[p[6]];
 const wide=()=>innerWidth>760;
 const icon=c=>`<span class="ic" style="background:${c[3]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${D.icons[c[4]]}</svg></span>`;
@@ -63,9 +73,9 @@ export async function start(el){
  <div id="ms" role="status" hidden></div><div id="mc" hidden></div>`);
  await new Promise((ok,no)=>{map.once('style.load',ok);map.once('error',e=>{if(!map.isStyleLoaded())no(e.error)})});
  await images();layers();events();
- self.GMAP={open,go,paint,_:{now:nowPins,map,P,C,D,U,st,path,byId}};
+ self.GMAP={open,go,paint,me:()=>U.me,where,away,at:id=>{const w=where(id);if(w)moveMe(w)},back,_:{now:nowPins,map,P,C,D,U,st,path,byId}};
  if(U.me)meMark();U.own.forEach(ownMark);if(U.route.length)drawRoute();
- lastNow=PLAN.now()?.id;
+ lastNow=PLAN.now()?.id;PLAN.repaint();
 }
 // ---- drawing ----
 const dec=(a,q=20)=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push(ll(x/q,y/q))}return o};
@@ -172,7 +182,7 @@ function view3(on){U.d3=on;save();map.setLayoutProperty('bx','visibility',on?'vi
 function fly(p,z=9.6){z=Math.max(z,Math.min(map.getZoom(),12));map.flyTo({center:ll(X(p),Y(p)),zoom:z,...tilt(z),duration:1400})}
 function fit(l){if(!l.length)return;const b=new ML.LngLatBounds();l.forEach(p=>b.extend(ll(X(p),Y(p))));map.fitBounds(b,{padding:50,maxZoom:9,...(U.d3?{pitch:35}:{}),duration:1100})}
 function showNow(){const l=nowPins();cur=null;$('#mc').hidden=true;pinAt('sel','sel');const n=PLAN.now();if(!l.length){if(n&&PLAN.isPlace(n.id))noSpot(n.id);return}
- if(l.length<5){fly(l[0]);if(l.length>1)fit(l)}else{const h=here();fly(l.reduce((a,b)=>dist(a,...h)<dist(b,...h)?a:b),7.2)}}
+ if(l.length<5){fly(l[0]);if(l.length>1)fit(l)}else{const h=here();const c=l.reduce((a,b)=>dist(a,...h)<=dist(b,...h)?a:b);fly(c);select(c)}}
 function select(p,g){cur=p;many=g||[p];pinAt('sel','sel',[X(p),Y(p)]);map.getSource('zone').setData(fc((p[10]||[]).map(([x,y,r])=>feat('Polygon',[Array.from({length:49},(_,i)=>ll((x+r*Math.cos(i/24*Math.PI))/10,(y+r*Math.sin(i/24*Math.PI))/10))]))));card()}
 // ---- the card for one pin ----
 function card(){
@@ -200,7 +210,7 @@ const listItem=(p,h)=>`<button class="li" data-p="${byId.get(p[0])}">${icon(C[p[
 function body(keep){
  const b=$('#mb'),y=b.scrollTop,foc=document.activeElement?.id;
  for(const t of box.querySelectorAll('[data-tab]'))t.setAttribute('aria-selected',!q&&t.dataset.tab===tab);$('#qx').hidden=!q;
- const nx=$('#next'),wt=$('#wait');if(!q&&tab==='next'){if(nx.parentNode!==b){b.innerHTML='';b.dataset.on='next';b.append(nx,wt);b.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:12px"><button class="main" data-m="now">Take me there</button><button class="btn" data-m="nowroute">Route from me</button></div><p class="soft" style="margin-top:14px">Tap Done and the map moves to the next job by itself. If a job can be done anywhere, the map stays where it is.</p>');b.scrollTop=0}return}
+ const nx=$('#next'),wt=$('#wait');if(!q&&tab==='next'){if(nx.parentNode!==b){b.innerHTML='';b.dataset.on='next';b.append(nx,wt);b.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:12px"><button class="main" data-m="now">Take me there</button><button class="btn" data-m="nowroute">Route from me</button><button class="btn" data-mode="me">I am here</button></div><p class="soft" style="margin-top:14px">Tap Done and your blue dot moves to that spot, then the closest one left comes up. If you have travelled somewhere else, tap I am here and then the map.</p>');b.scrollTop=0}return}
  if(nx.parentNode===b)$('#home').append(nx,wt);if(q){b.innerHTML='<div id="mr"></div>';res();b.dataset.on='q';if(keep)b.scrollTop=y;return}
  done=C.map(()=>0);{const u=new Set();for(const p of P)if(st(p)&&!u.has(sk(p))){u.add(sk(p));done[p[1]]++}}
  if(tab==='find'){
@@ -259,12 +269,12 @@ function events(){
   if(d.only){U.pre='';U.show=[d.only];q='';save();return paint()}
   if(d.ga||d.gn){const g=C.filter(c=>c[2]===+(d.ga||d.gn)).map(c=>c[0]);U.pre='';U.show=U.show.filter(x=>!g.includes(x)).concat(d.ga?g:[]);save();return paint()}
   if(d.p){const p=P[+d.p];if(!wide())sheetTo(0),body();fly(p);return select(p)}
-  if(d.rd){mark(P[byId.get(d.rd)],1);return setRoute(U.route.filter(i=>i!==d.rd))}
+  if(d.rd){const p=P[byId.get(d.rd)];moveMe([X(p),Y(p)]);mark(p,1);return setRoute(U.route.filter(i=>i!==d.rd))}
   if(d.rx)return setRoute(U.route.filter(i=>i!==d.rx));
   const m=d.m,p=cur;if(!m)return;
   if(m==='more50'){more+=100;return body(true)}
   if(m==='x'){cur=null;pinAt('sel','sel');map.getSource('zone').setData(fc([]));return card()}
-  if(m==='got'){mark(p,1);if(U.route.includes(p[0]))setRoute(U.route.filter(i=>i!==p[0]))}
+  if(m==='got'){moveMe([X(p),Y(p)]);mark(p,1);if(U.route.includes(p[0]))setRoute(U.route.filter(i=>i!==p[0]));return onward(p)}
   if(m==='had')mark(p,2);if(m==='un')mark(p,0);
   if(m==='more')PLAN.bump(line(p),1);if(m==='less')PLAN.bump(line(p),-1);
   if(m==='r')setRoute(U.route.includes(p[0])?U.route.filter(i=>i!==p[0]):[...U.route,p[0]]);
@@ -281,7 +291,7 @@ function events(){
  let t;box.addEventListener('input',e=>{if(e.target.id==='mf'){clearTimeout(t);t=setTimeout(()=>{q=e.target.value.trim();paint();if(!q)body()},140)}});
  box.addEventListener('change',e=>{const i=e.target;if(i.id==='mhide'){U.hide=i.checked;save();paint()}if(i.id==='mn'){U.n=+i.value;save()}if(i.id==='mgo'&&i.value){const n=D.towns[i.value];map.flyTo({center:ll(n[1]/10,n[2]/10),zoom:7.6})}});
  map.on('click',e=>{const[x,y]=un(e.lngLat);
-  if(mode==='me'){U.me=[x,y];meMark();save();setMode('');if(U.route.length)drawRoute();return}
+  if(mode==='me'){U.me=[x,y];meMark();setMode('');return placed()}
   if(mode==='own'){const n=prompt('Name this pin');setMode('');if(n){const o={x,y,n:n.slice(0,80),t:Date.now()};U.own.push(o);ownMark(o);save()}return}
   if(mode==='meas'){meas.push([x,y]);let l=0;for(let i=1;i<meas.length;i++)l+=Math.hypot(meas[i][0]-meas[i-1][0],meas[i][1]-meas[i-1][1]);const g=meas.map(a=>ll(...a));map.getSource('meas').setData(fc([...(g.length>1?[feat('LineString',g)]:[]),...g.map(a=>feat('Point',a))]));say(meas.length>1?miles(l):'Tap the next point');return}
   const r=wide()?9:16,b=[[e.point.x-r,e.point.y-r],[e.point.x+r,e.point.y+r]],cl=U.heat?[]:map.queryRenderedFeatures(b,{layers:['cl']}),pn=U.heat?[]:map.queryRenderedFeatures(b,{layers:['pin']});
@@ -290,7 +300,7 @@ function events(){
   if(cl.length)return map.getSource('pins').getClusterExpansionZoom(cl[0].properties.cluster_id).then(z=>map.easeTo({center:cl[0].geometry.coordinates,zoom:Math.max(z,map.getZoom()+1)}));
   if(cur){cur=null;pinAt('sel','sel');map.getSource('zone').setData(fc([]));card()}});
  for(const l of['cl','pin']){map.on('mouseenter',l,()=>{if(!mode)map.getCanvas().style.cursor='pointer'});map.on('mouseleave',l,()=>{if(!mode)map.getCanvas().style.cursor=''})}
- map.on('contextmenu',e=>{U.me=un(e.lngLat);meMark();save();if(U.route.length)drawRoute();if(tab!=='next')body(true)});
+ map.on('contextmenu',e=>{U.me=un(e.lngLat);meMark();placed()});
  map.on('moveend',()=>{if(tab==='here'&&!box.hidden)body(true)});
  addEventListener('resize',()=>map.setPadding(pad()));map.on('rotate',()=>$('#cmp').style.rotate=-map.getBearing()+'deg');
  map.on('pitchend',()=>{if(map.getPitch()>8&&!U.d3){U.d3=true;map.setLayoutProperty('bx','visibility','visible');save();paint()}});
