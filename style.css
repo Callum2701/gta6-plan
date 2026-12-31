@@ -88,7 +88,7 @@ button{min-height:42px;cursor:pointer}a{color:var(--lemon)}
 #ms{position:absolute;left:calc(50% + var(--w)/2);translate:-50% 0;top:74px;background:var(--lemon);color:var(--on);font-weight:600;border-radius:10px;padding:10px 14px;z-index:3;max-width:min(560px,calc(100% - var(--w) - 280px));display:flex;gap:12px;align-items:center}
 #ms button{border:1.5px solid;background:none;border-radius:8px;padding:0 12px;min-height:38px;flex:none}
 /* card for one place */
-#mc{position:absolute;right:16px;bottom:88px;width:372px;max-height:calc(100% - 380px);overflow:auto;background:var(--bg);border-radius:12px;padding:16px;z-index:3;box-shadow:0 10px 34px #000a}
+#mc{position:absolute;right:16px;bottom:88px;width:372px;max-height:max(260px,calc(100% - 420px));overflow:auto;background:var(--bg);border-radius:12px;padding:16px;z-index:3;box-shadow:0 10px 34px #000a}
 #mc .ph{display:block;margin:-16px -16px 12px;height:186px;background:var(--deep)}#mc .ph img{width:100%;height:100%;object-fit:cover;display:block}
 #mc h3{font:800 26px/1.02 Vice,Impact,sans-serif;text-transform:uppercase;padding-right:44px}#mc p{margin-top:8px}#mc .row{margin-top:12px}
 #mc .x{position:absolute;right:8px;top:8px;width:40px;min-height:40px;border:0;border-radius:50%;background:#180a28cc;font-size:24px;line-height:1;z-index:1}

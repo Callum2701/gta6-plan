@@ -13,8 +13,8 @@ const SETS={cash:['loot','pack','scoop','safe','towatm','fence','pay','bank','sm
 const NOTE={mags:'You need 27 different ones. Ticking one ticks every copy of the same title.',model:'You need 200 different ones. The ones in your photos from 29 December are ticked already. Ticking one ticks every spot for it.',animal:'You need 100 different ones, and binoculars are enough. The ones in your photos from 30 December are ticked already. Ticking one ticks every spot for it.',door:'Some doors only open at certain points in the game.',swap:'7 book swaps count towards the 30.',card:'100% needs 15 full sets. Tick cards here to see what is left. When the game says a set is complete, add it on the 100% list.',play:'Scan it with WAiNK. The Vault poster finishes one playlist. The four Sniper posters finish the other.',range:'42 golds across the ranges. Use + each time you win one, and Got it when this range is finished.',bret:'Jason only. The game marks the exact area once Bret has sent you the deck.',race:'30 different races needed.',swagger:'Standout vehicles do not count for the 200 base models.',med:'Finished. The game shows all 18 of 18.',fishes:'Fish count towards your 100 animals. The ones in your photos from 30 December are ticked already.',pool:'Only the seven named opponents count. Other tables are practice.',watch:'If this watch is already in your collection, tap Had it already.'};
 // three times of day, all drawn from the same lines
 const TH={
- sunset:{sea:'#1b1049',shallow:'#2d1d68',land:'#573060',urban:'#663a69',park:'#33404f',sand:'#d98a72',paved:'#664067',rail:'#8a6184',rd:['#6f4470','#8a5478','#e08a7c','#ffb067'],rc:'#33183f',b:['#9a5c98','#cf76a6','#ff93a0','#ffcf9a'],flat:'#704069',txt:'#fff4ea',halo:'#2a1138',hood:'#ffd9b0',place:'#ffe9d6',ph:'#33163f',sky:['#3a1d66','#ff7d5e','#c4487f'],light:'#ffdcc8',li:.36},
- day:{sea:'#1d8fb8',shallow:'#4fbccd',land:'#f1e4c9',urban:'#e9dbc3',park:'#b7d59b',sand:'#fdebb8',paved:'#ddd3c4',rail:'#a79fb0',rd:['#fffdf6','#ffffff','#ffe9a6','#ffb35c'],rc:'#cdbb9b',b:['#f3cdb8','#f7dccb','#fdf2e6','#ffffff'],flat:'#dcc3b3',txt:'#ffffff',halo:'#2a2140',hood:'#ffffff',place:'#3a2246',ph:'#fff6e4',sky:['#3f9fdc','#ffe3c2','#bfe6ee'],light:'#ffffff',li:.32},
+ sunset:{sea:'#1b1049',shallow:'#2d1d68',land:'#573060',urban:'#663a69',park:'#33404f',sand:'#d98a72',paved:'#664067',rail:'#8a6184',rd:['#6f4470','#8a5478','#e08a7c','#ffb067'],rc:'#33183f',b:['#9a5c98','#cf76a6','#ff93a0','#ffcf9a'],flat:'#8a5580',txt:'#fff4ea',halo:'#2a1138',hood:'#ffd9b0',place:'#ffe9d6',ph:'#33163f',sky:['#3a1d66','#ff7d5e','#c4487f'],light:'#ffdcc8',li:.36},
+ day:{sea:'#1d8fb8',shallow:'#4fbccd',land:'#f1e4c9',urban:'#e9dbc3',park:'#b7d59b',sand:'#fdebb8',paved:'#ddd3c4',rail:'#a79fb0',rd:['#fffdf6','#ffffff','#ffe9a6','#ffb35c'],rc:'#cdbb9b',b:['#f3cdb8','#f7dccb','#fdf2e6','#ffffff'],flat:'#d3b3a4',txt:'#ffffff',halo:'#2a2140',hood:'#ffffff',place:'#3a2246',ph:'#fff6e4',sky:['#3f9fdc','#ffe3c2','#bfe6ee'],light:'#ffffff',li:.32},
  night:{sea:'#0b0d24',shallow:'#121637',land:'#1b1631',urban:'#221a3c',park:'#15242e',sand:'#3d3148',paved:'#2a2145',rail:'#4b3b66',rd:['#30254f','#40306a','#8c4a93','#ff6fa8'],rc:'#100c22',b:['#2f2358','#5a3488','#c94f9d','#5fe0e6'],flat:'#2c2150',txt:'#f4eaff',halo:'#0b0819',hood:'#ff9cc9',place:'#d9cdf2',ph:'#0f0b22',sky:['#070615','#5c2a78','#1d1238'],light:'#b9a4ff',li:.5}};
 const look=()=>TH[U.look]?U.look:'sunset';
 const KEY='gta6planmap2';
@@ -74,17 +74,20 @@ const dq=a=>{const o=[],q=Wd.q;let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];
 const upm=lat=>2*Math.PI*6371008.8/262144*Math.cos(lat*Math.PI/180);
 let world;
 function build(){if(world)return world;const poly=l=>fc(l.map(p=>feat('Polygon',p.map(ring))));
- const bl=Wd.b.map((a,i)=>{const r=ring(a.slice(3)),m=upm(r[0][1]);return feat('Polygon',[r],{b:a[1]/2*m,h:a[2]/2*m,m:a[2]/2,t:a[0]})});
- return world={land:poly(Wd.land),surf:fc(Object.entries(Wd.surf).flatMap(([k,l])=>l.map(p=>feat('Polygon',p.map(ring),{k})))),road:fc(Wd.roads.flatMap((g,k)=>g.map(r=>feat('LineString',dq(r),{k})))),rail:fc(Wd.rails.map(r=>feat('LineString',dq(r)))),bld:fc(bl)}}
+ const ho={};for(const[i,h]of Wd.bh)(ho[i]||=[]).push(ring(h));const bl=Wd.b.map((a,i)=>{const r=ring(a.slice(3)),m=upm(r[0][1]);return feat('Polygon',[r,...(ho[i]||[])],{b:a[1]/2*m,h:a[2]/2*m,m:a[2]/2,t:a[0]})});
+ return world={rp:fc(Wd.rp.flatMap((g,k)=>g.map(p=>feat('Polygon',p.map(ring),{k})))),land:poly(Wd.land),surf:fc(Object.entries(Wd.surf).flatMap(([k,l])=>l.map(p=>feat('Polygon',p.map(ring),{k})))),road:fc(Wd.roads.flatMap((g,k)=>g.map(r=>feat('LineString',dq(r),{k})))),rail:fc(Wd.rails.map(r=>feat('LineString',dq(r)))),bld:fc(bl)}}
 const COL={};
 function style(){
  const S=(d,o={})=>({type:'geojson',data:d,...o}),F=['MapSans'],c=TH[look()],pts=l=>S(fc(l.map(t=>feat('Point',ll(t[1]/10,t[2]/10),{n:t[0],r:t[3]})))),g=build();
  const halo={'text-color':c.txt,'text-halo-color':c.halo,'text-halo-width':1.8},ex=(m,min)=>['interpolate',['exponential',2],['zoom'],4,min,7.5,Math.max(min*1.6,m*.354),14,m*32];
  const names=(id,k,z,s)=>({id,type:'symbol',source:'places',minzoom:z,filter:['==',['get','r'],k],layout:{'text-field':['get','n'],'text-font':F,'text-size':['interpolate',['linear'],['zoom'],z,s,12,s+4],'text-max-width':8,'text-padding':6},paint:{'text-color':c.place,'text-halo-color':c.ph,'text-halo-width':1.8}});
- const sf=(id,k)=>({id,type:'fill',source:'surf',filter:['==',['get','k'],k],paint:{'fill-color':c[k]}}),rd=(k,w,min,z)=>({id:'r'+k,type:'line',source:'road',minzoom:z,filter:['==',['get','k'],k],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c.rd[k],'line-width':ex(w,min)}}),cs=(k,w,min,z)=>({...rd(k,w,min,z),id:'c'+k,paint:{'line-color':c.rc,'line-width':ex(w,min)}});
- return{version:8,light:{anchor:'map',color:c.light,intensity:c.li,position:[1.4,262,52]},sky:sky(c),sources:{land:S(g.land),surf:S(g.surf),road:S(g.road,{tolerance:.2}),rail:S(g.rail),bld:S(g.bld,{tolerance:.2,buffer:32}),cty:pts(B.cty),towns:pts(D.towns),rt:pts(B.rt),hoods:pts(B.hood),places:pts(B.pl)},
+ const sf=(id,k)=>({id,type:'fill',source:'surf',filter:['==',['get','k'],k],paint:{'fill-color':c[k]}}),rd=(k,w,min,z)=>({id:'r'+k,type:'line',source:'road',minzoom:z,maxzoom:8,filter:['==',['get','k'],k],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c.rd[k],'line-width':ex(w,min)}}),cs=(k,w,min,z)=>({...rd(k,w,min,z),id:'c'+k,paint:{'line-color':c.rc,'line-width':ex(w,min)}});
+ const pf=(id,k,t,z)=>({id,type:t,source:'rp',minzoom:z,filter:['==',['get','k'],k],paint:{'fill-color':c.rd[[0,1,3][k]],'fill-opacity':['interpolate',['linear'],['zoom'],z,0,z+.5,1]}}),pl=(id,k,z)=>({id,type:'line',source:'rp',minzoom:z,filter:['==',['get','k'],k],layout:{'line-join':'round'},paint:{'line-color':c.rc,'line-width':ex(3.4,.6),'line-opacity':['interpolate',['linear'],['zoom'],z,0,z+.5,1]}});
+ return{version:8,light:{anchor:'map',color:c.light,intensity:c.li,position:[1.4,262,52]},sky:sky(c),sources:{rp:S(g.rp,{tolerance:.25,buffer:64}),land:S(g.land),surf:S(g.surf),road:S(g.road,{tolerance:.2}),rail:S(g.rail),bld:S(g.bld,{tolerance:.2,buffer:32}),cty:pts(B.cty),towns:pts(D.towns),rt:pts(B.rt),hoods:pts(B.hood),places:pts(B.pl)},
   layers:[{id:'sea',type:'background',paint:{'background-color':c.sea}},sf('shallow','shallow'),{id:'land',type:'fill',source:'land',paint:{'fill-color':c.land}},sf('urban','urban'),sf('park','park'),sf('sand','sand'),sf('paved','paved'),
-  cs(0,6,.4,8),cs(1,10.5,.5,7),cs(2,15,1,5.5),cs(3,18,2,3),rd(0,4,.3,6.4),rd(1,8,.4,5),rd(2,11.5,.7,3),rd(3,14,1.2,2),
+  // far out the main roads are lines. Closer in every road is its real shape
+  cs(2,15,1,5.5),cs(3,18,2,3),rd(2,11.5,.7,3),rd(3,14,1.2,2),
+  pf('p0',0,'fill',7.6),pl('pc1',1,7.6),pf('p1',1,'fill',6.4),pl('pc2',2,7.8),pf('p2',2,'fill',6.8),
   {id:'rail',type:'line',source:'rail',minzoom:5,paint:{'line-color':c.rail,'line-width':ex(4,.6),'line-dasharray':[2,1]}},
   {id:'bf',type:'fill',source:'bld',minzoom:5.5,paint:{'fill-color':c.flat}},
   {id:'bx',type:'fill-extrusion',source:'bld',minzoom:5.6,layout:{visibility:U.d3?'visible':'none'},paint:{'fill-extrusion-color':bcol(c),'fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-vertical-gradient':true}},
@@ -96,7 +99,7 @@ function style(){
 const bcol=c=>['interpolate',['linear'],['get','m'],4,c.b[0],22,c.b[1],80,c.b[2],210,c.b[3]];
 const sky=c=>({'sky-color':c.sky[0],'horizon-color':c.sky[1],'fog-color':c.sky[2],'sky-horizon-blend':.75,'horizon-fog-blend':.6,'fog-ground-blend':.75,'atmosphere-blend':0});
 function recolour(){const c=TH[look()],m=map,p=(l,k,v)=>m.setPaintProperty(l,k,v);p('sea','background-color',c.sea);p('land','fill-color',c.land);for(const k of['shallow','urban','park','sand','paved'])p(k,'fill-color',c[k]);
- for(let k=0;k<4;k++){p('r'+k,'line-color',c.rd[k]);p('c'+k,'line-color',c.rc)}p('rail','line-color',c.rail);p('bf','fill-color',c.flat);p('bx','fill-extrusion-color',bcol(c));m.setLight({anchor:'map',color:c.light,intensity:c.li,position:[1.4,262,52]});m.setSky(sky(c));
+ for(const k of[2,3]){p('r'+k,'line-color',c.rd[k]);p('c'+k,'line-color',c.rc)}p('p0','fill-color',c.rd[0]);p('p1','fill-color',c.rd[1]);p('p2','fill-color',c.rd[3]);p('pc1','line-color',c.rc);p('pc2','line-color',c.rc);p('rail','line-color',c.rail);p('bf','fill-color',c.flat);p('bx','fill-extrusion-color',bcol(c));m.setLight({anchor:'map',color:c.light,intensity:c.li,position:[1.4,262,52]});m.setSky(sky(c));
  for(const k of['town','hood','cty']){p(k,'text-color',k==='hood'?c.hood:c.txt);p(k,'text-halo-color',c.halo)}
  for(const k of['n0','n1','n2','amb']){p(k,'text-color',c.place);p(k,'text-halo-color',c.ph)}}
 async function images(){
@@ -128,7 +131,7 @@ function layers(){
 const AMB=new Set(['guns','spray','home','shop','tech','mod','fuel','food','civic','gym','landmark','trans']);
 // ---- what is showing ----
 const finished=c=>c[5]&&PLAN.ok(c[5]);
-function preset(k,quiet){U.pre=k;const by=l=>C.filter(c=>l.includes(c[0])).map(c=>c[0]);
+function preset(k,quiet){U.pre=k;extra=[];const by=l=>C.filter(c=>l.includes(c[0])).map(c=>c[0]);
  U.show=k==='left'?C.filter(c=>c[2]===0&&!finished(c)&&c[0]!=='animal').map(c=>c[0]):k==='all'?C.map(c=>c[0]):k==='job'?[]:by(SETS[k]);
  if(!quiet){q='';save();paint();body()}}
 function nowPins(){const n=PLAN.now();if(!n)return[];const g=D.go[n.id]||D.go[n.k]&&!PLAN.isPlace(n.id)&&D.go[n.k];
@@ -137,11 +140,11 @@ function nowPins(){const n=PLAN.now();if(!n)return[];const g=D.go[n.id]||D.go[n.
 function jobPins(){const n=PLAN.now(),l=nowPins();if(n?.k&&lineCats[n.k]&&l.length<5){const s=new Set(l);return l.concat(P.filter(p=>lineCats[n.k].includes(p[1])&&!st(p)&&!maybe(p)&&!s.has(p)))}return l}
 // jobs with no single spot: which kinds of pin help
 const HELP=Object.fromEntries(Object.entries({water:'c-underwater-discoveries',"water treasure doub wreck":'c-underwater-treasures c-black-hole-wrecks',waink:'c-waink-locations t-you-wainker',sky:'c-skyscrapers',heli:'c-helipad-flyovers',animal:'c-zoologist',civic:'c-cop-car-theft c-cop-weapon-theft c-cop-tow',mod:'c-serious-modder',stick:'c-grocery-shopper t-retail-therapy',shop:'c-well-groomed',gym:'s-go-to-the-gym-with-jason-and-lucia-each-game-day c-balanced-workout c-strength-regime c-cardio-regime',range:'c-marksman c-pro-marksman t-the-shootist',"bret hunt":'c-legendary-hunter t-don-t-touch-my-deck',hunt:'c-hunting-spree',hoops:'c-basketball-rookie c-basketball-streak c-basketball-tour c-basketball-pro',golf:'c-golf-rookie c-golf-pro',pool:'c-pool-streak c-triple-bank',"spray mod":'c-carjacking c-carjacking-spree c-carjacking-pro t-on-the-spot',guns:'c-stylishly-armed c-heavily-armed',"fishes fish":'c-big-fish',drone:'t-top-fun',"stunt bridge knife":'t-cunning-stunts',gang:'t-pest-control t-gunslinger',bank:'t-maximum-withdrawal',race:'c-winning-streak c-rally-winner s-open-gellhorn-international-raceway s-open-ambrosia-raceway',card:'c-collectible-cards cards'}).flatMap(([k,v])=>v.split(' ').map(x=>[x,k.split(' ')])));
-let vis=[];
+let vis=[],extra=[];
 function visible(){
  if(q){const w=q.toLowerCase().split(/\s+/).filter(Boolean);return P.filter((p,i)=>w.every(x=>hay[i].includes(x)))}
- if(U.pre==='job')return jobPins();
- const s=new Set(U.show),a=C.map(c=>s.has(c[0])),keep=new Set(U.route);
+ if(U.pre==='job')return[...new Set([...jobPins(),...extra])];
+ const s=new Set(U.show),a=C.map(c=>s.has(c[0])),keep=new Set([...U.route,...extra.map(p=>p[0])]);
  return P.filter(p=>keep.has(p[0])||a[p[1]]&&!(U.hide&&st(p)))}
 function paint(){
  if(!map)return;vis=visible();
@@ -296,6 +299,6 @@ function open(h){map.resize();tab='next';body();lastNow=PLAN.now()?.id;paint();g
 function go(h){const id=decodeURIComponent(h||''),g=D.go[id];
  if(!id){return showNow()}
  if(!wide())sheetTo(0),body();
- if(g){const l=g.map(i=>P[byId.get(i)]),c=C[l[0][1]][0];if(U.pre==='job'?!jobPins().includes(l[0]):!U.show.includes(c)){U.show=[...U.show,c];U.pre='';save()}q='';$('#mf').value='';paint();body();fly(l[0]);select(l[0],l)}
+ if(g){const l=g.map(i=>P[byId.get(i)]); extra=l;q='';$('#mf').value='';paint();body();fly(l[0]);select(l[0],l)}
  else if(PLAN.isPlace(id))noSpot(id)}
 function noSpot(id){const a=PLAN.area(id);say(`${PLAN.name(id)} has no exact spot on the map. ${PLAN.note(id)||a}`);const t=D.towns.find(t=>a.includes(t[0]))||D.towns[0];map.flyTo({center:ll(t[1]/10,t[2]/10),zoom:7.4})}
