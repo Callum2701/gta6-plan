@@ -50,7 +50,8 @@ button{min-height:42px;cursor:pointer}a{color:var(--lemon)}
 #next .big{flex:1 1 100%;min-height:54px;background:var(--on);color:#fff;border:0;font:800 25px/1 Vice,Impact,sans-serif;text-transform:uppercase}
 #next .where2{font-weight:600;margin-bottom:4px}#next a{color:inherit;font-weight:600}#next .tomap{display:none}
 #next .bon{border-top:1.5px solid #2a0b1f66;margin-top:14px;padding-top:12px}#next .aft{margin-top:12px}
-#next select,#next .num{background:none;color:inherit;border:1.5px solid;border-radius:8px;height:42px;padding:0 8px;font-size:16px;max-width:100%;width:auto}#next option{color:#000;background:#fff}
+#next .mood{display:block;font-weight:600;font-size:15px;margin-bottom:14px}#next .mood select{display:block;width:100%;margin-top:6px;font-weight:600;background:#2a0b1f1c}
+#next select,#next .num{background:none;color:inherit;border:1.5px solid;border-radius:8px;height:42px;padding:0 8px;font-size:16px;max-width:100%}#next option{color:#000;background:#fff}
 #wait{margin-top:12px}#wait .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}#wait button{border:1px solid var(--line);background:none;border-radius:8px;padding:0 12px}
 #home{display:none}
 /* lists */
