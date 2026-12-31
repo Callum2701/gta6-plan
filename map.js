@@ -47,7 +47,7 @@ export async function start(el){
  hay=P.map(p=>(p[4]+' '+C[p[1]][1]+' '+D.types[p[7]]+' '+areaOf(p)+' '+p[5]+(p[13]>=0&&D.codes[p[13]].k==='fixed'?(D.codes[p[13]].d?' door code':' safe code'):'')).toLowerCase());
  U.route=U.route.filter(i=>byId.has(i));
  if(!Array.isArray(U.show)||U.pre)preset(U.pre||'job',true);
- el.innerHTML=`<div id="mv"></div><div id="mp"><div id="mh"><h1><span>GTA 6</span>100% plan</h1><a id="mpct" href="#list" aria-label="Open the 100% list"></a></div>
+ el.innerHTML=`<div id="mv"></div><div id="mp"><div id="mh"><h1><span>GTA 6</span>100% plan</h1><a id="mpct" href="#list" aria-label="Open the 100% list"></a><button id="as" data-as="open">Auto save</button></div>
  <div id="sf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="mf" placeholder="Find any place, shop, car or animal" aria-label="Search the map" autocomplete="off"><button data-m="qx" id="qx" aria-label="Clear the search" hidden>&times;</button></div>
  <div id="pn"><div id="mt" role="tablist">${[['next','Next step'],['find','Show'],['here','Near me'],['route','Route']].map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="false">${n}</button>`).join('')}</div><div id="mb"></div></div></div>`;
  const b=ML.LngLatBounds.convert([ll(255,752),ll(600,235)]);
