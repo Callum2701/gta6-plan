@@ -141,3 +141,4 @@ footer{font-size:14px;color:var(--soft);margin-top:36px}footer a{color:var(--ink
  #mc{left:8px;right:8px;width:auto;bottom:76px;max-height:44%;z-index:5}#ms{left:8px;right:8px;translate:none;max-width:none;top:auto;bottom:80px}
  #dock{left:8px;right:8px;bottom:8px}#dock nav{overflow-x:auto}#sheet{left:8px;right:8px;top:8px;bottom:70px;padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#mp,#mq,#mr2,#dock,#undo{-webkit-user-select:none;user-select:none}#mp input{-webkit-user-select:text;user-select:text}
