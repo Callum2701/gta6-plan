@@ -19,7 +19,7 @@ const TH={
 const look=()=>TH[U.look]?U.look:'sunset';
 const KEY='gta6planmap2';
 let D,B,C,P,map,PLAN,box,tab='next',cur=null,many=[],mode='',meas=[],q='',lastNow,byId=new Map(),lineCats={},hay,stops=[],routeInfo=null,mk={};
-let U={show:null,pre:'job',hide:true,heat:false,look:'sunset',d3:true,me:null,own:[],route:[]},Wd;
+let U={show:null,pre:'job',hide:true,heat:false,look:'sunset',d3:true,me:null,own:[],route:[]},Wd,Ph;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(U))}catch{}};
 // p[11]: pins that share one tick, like every copy of a magazine or every spot for one animal
 const sk=p=>'m-'+(p[11]||p[0]);
@@ -39,7 +39,7 @@ const here=()=>U.me||un(map.getCenter());
 export async function start(el){
  box=el;PLAN=self.PLAN;
  const get=n=>fetch(n).then(r=>{if(!r.ok)throw Error(n);return r.json()});
- [D,B,Wd]=await Promise.all([get('map-data.json'),get('map-base.json'),get('world.json')]);
+ [D,B,Wd,Ph]=await Promise.all([get('map-data.json'),get('map-base.json'),get('world.json'),get('photos.json')]);
  try{await Promise.all([document.fonts.load('16px MapSans'),document.fonts.load('800 16px Vice')])}catch{}
  try{const o=JSON.parse(localStorage.getItem('gta6planmap'));if(o&&!localStorage.getItem(KEY))for(const k of['me','own','route'])if(o[k])U[k]=o[k];Object.assign(U,JSON.parse(localStorage.getItem(KEY)))}catch{}
  C=D.cats;P=D.pins;P.forEach((p,i)=>byId.set(p[0],i));
@@ -51,7 +51,7 @@ export async function start(el){
  <div id="sf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="mf" placeholder="Find any place, shop, car or animal" aria-label="Search the map" autocomplete="off"><button data-m="qx" id="qx" aria-label="Clear the search" hidden>&times;</button></div>
  <div id="pn"><div id="mt" role="tablist">${[['next','Next step'],['find','Show'],['here','Near me'],['route','Route']].map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="false">${n}</button>`).join('')}</div><div id="mb"></div></div></div>`;
  const b=ML.LngLatBounds.convert([ll(255,752),ll(600,235)]);
- map=new ML.Map({container:'mv',style:style(),bounds:b,fitBoundsOptions:{padding:40},minZoom:3.9,maxZoom:14,maxPitch:78,maxBounds:[ll(-260,1100),ll(1200,-120)],attributionControl:false,renderWorldCopies:false,dragRotate:true,canvasContextAttributes:{antialias:true}});
+ map=new ML.Map({container:'mv',style:style(),bounds:b,fitBoundsOptions:{padding:40},minZoom:3.9,maxZoom:14,maxPitch:78,maxBounds:[ll(-260,1100),ll(1200,-120)],attributionControl:false,renderWorldCopies:false,dragRotate:true,pixelRatio:Math.min(devicePixelRatio,1.5),canvasContextAttributes:{antialias:devicePixelRatio<2}});
  map.setPadding(pad());
  map.addControl(new ML.AttributionControl({compact:false,customAttribution:'<a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> and <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTADB.ORG</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, changed. <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap</a>'}),'bottom-right');
  $('#mv').insertAdjacentHTML('afterend',`<div id="mq">${PRE.map(([k,n])=>`<button data-pre="${k}">${n}</button>`).join('')}</div>
@@ -59,7 +59,7 @@ export async function start(el){
  <div class="vb"><button data-m="in" aria-label="Zoom in">+</button><button data-m="out" aria-label="Zoom out">&minus;</button><button data-m="north" aria-label="Point north"><svg id="cmp" viewBox="0 0 24 24"><path d="M12 2l5 10H7z" fill="#ff5f8f"/><path d="M12 22 7 12h10z" fill="#d9bfe0"/></svg></button></div>
  <details id="tl"><summary>Tools</summary><div><button data-mode="me">I am here</button><button data-mode="own">Add a pin</button><button data-mode="meas">Measure</button><button data-m="heat">Heat map</button></div></details></div>
  <div id="ms" role="status" hidden></div><div id="mc" hidden></div>`);
- await new Promise((ok,no)=>{map.once('load',ok);map.once('error',e=>{if(!map.isStyleLoaded())no(e.error)})});
+ await new Promise((ok,no)=>{map.once('style.load',ok);map.once('error',e=>{if(!map.isStyleLoaded())no(e.error)})});
  await images();layers();events();
  self.GMAP={open,go,paint,_:{now:nowPins,map,P,C,D,U,st,path,byId}};
  if(U.me)meMark();U.own.forEach(ownMark);if(U.route.length)drawRoute();
@@ -175,7 +175,7 @@ function card(){
  const p=cur,c=C[p[1]],k=c[5],s=st(p),i=many.indexOf(p),L=k&&PLAN.line(k),fin=k&&PLAN.ok(k),der=!L,note=p[8]?PLAN.note(p[8]):'',cnt=p[8]&&/^p-[vbpjwgslou m]/.test(p[8])||!p[8]&&L;
  const inR=U.route.includes(p[0]);
  const place=C[p[1]][0]==='place'||['landmark','bus','trans','civic','fuel','atm','shop','guns','food','tech','spray'].includes(c[0]);
- m.innerHTML=`<button class="x" data-m="x" aria-label="Close">&times;</button>${p[9]&2?`<a class="ph" href="${PX}${p[0]}/" target="_blank" rel="noopener"><img src="https://gta6.fbritoferreira.com/screenshots/${p[0]}.webp" alt="What this spot looks like in the game" onerror="this.parentNode.remove()"></a>`:''}<h3>${esc(p[4])}</h3><p class="soft">${esc(c[1])}, ${esc((PLAN.isPlace(p[8])&&PLAN.area(p[8])||areaOf(p)).replace(/^Near/,'near'))}${p[9]&1?'. Ultimate Edition':''}</p>
+ m.innerHTML=`<button class="x" data-m="x" aria-label="Close">&times;</button>${p[9]&2?`<a class="ph" href="${PX}${p[0]}/" target="_blank" rel="noopener"><img src="https://gta6.fbritoferreira.com/screenshots/${Ph[p[0]]||'gta6-'+p[0]+'.webp'}" alt="What this spot looks like in the game" onerror="this.parentNode.remove()"></a>`:''}<h3>${esc(p[4])}</h3><p class="soft">${esc(c[1])}, ${esc((PLAN.isPlace(p[8])&&PLAN.area(p[8])||areaOf(p)).replace(/^Near/,'near'))}${p[9]&1?'. Ultimate Edition':''}</p>
  ${p[5]?`<p>${p[5].split(/;\s*/).map(esc).join('<br>')}</p>`:''}${note&&note!==p[5]?`<p><b>In your plan:</b> ${esc(note)}</p>`:''}${maybe(p)?'<p><b>Not confirmed.</b> Players reported this one, but it is not in the list from the game files. It may be a double, so do the others first.</p>':''}${p[13]>=0?PLAN.code(D.codes[p[13]]):''}${NOTE[c[0]]?`<p class="soft">${esc(NOTE[c[0]])}</p>`:''}
  ${L?`<p><b>${esc(L[1])}: ${PLAN.val(k)} of ${L[2]}</b>${fin?'. Finished for 100%':''}${c[0]==='range'?` <button class="btn" data-m="less" aria-label="One less">&minus;</button> <button class="btn" data-m="more" aria-label="One more">+</button>`:''}</p>`:''}
  <div class="row">${place&&!s?'':s?`<button class="btn" data-m="un">${s===2?'Had it already':'Got it'}. Undo this</button>`:c[0]==='range'?`<button class="main" data-m="had">Got it</button>`:`<button class="main" data-m="got">Got it${cnt&&!fin?', add 1':''}</button>${cnt?'<button class="btn" data-m="had">Had it already</button>':''}`}<button class="btn" data-m="r">${inR?'Remove from route':'Add to route'}</button></div>
