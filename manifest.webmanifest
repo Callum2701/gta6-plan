@@ -3,8 +3,8 @@
  "short_name": "GTA 6 plan",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#07393d",
- "theme_color": "#052b2e",
+ "background_color": "#180a28",
+ "theme_color": "#180a28",
  "icons": [
   {
    "src": "icon-180.png",

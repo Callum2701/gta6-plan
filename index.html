@@ -1,125 +1,25 @@
 <!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GTA 6 100% plan</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#052b2e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GTA 6 plan"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="map.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
-<style>@font-face{font-family:Limelight;src:url(limelight.woff2) format("woff2");font-display:swap}@font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
-<style>
-/* Seafront hotel at dusk: deep teal ground, coral building, lemon light. One palette in both themes. */
-:root{color-scheme:dark;--bg:#07393d;--deep:#052b2e;--panel:#0d4a4e;--line:#2b6a6d;--ink:#f4fbf6;--soft:#b9d8d3;--coral:#ff8672;--lemon:#ffe38a;--on:#2b1a10}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
-h2{font-size:28px}h3{font-size:18px;line-height:1.3;margin:0;font-weight:600}
-p{margin:0;max-width:68ch}button,input{font:inherit;color:inherit}
-button{min-height:44px;cursor:pointer}
-:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
-.wrap{max-width:1080px;margin:auto;padding-inline:16px}
-.soft{color:var(--soft)}[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-.hero{background:linear-gradient(#0b5257,#07393d)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:20px 28px}
-.hero svg{width:100%;height:auto;display:block}
-.hero h1{font-size:clamp(32px,5vw,46px);margin-bottom:10px}
-#next{background:var(--coral);color:var(--on);border-radius:6px;padding:18px;margin-top:18px}
-#next h2{font:700 22px/1.25 Outfit,sans-serif;margin:2px 0 6px}
-#next .row{margin-top:14px}
-#next button{background:var(--on);color:#fff;border:0;border-radius:4px;padding:0 16px}
-#next .step{border-color:var(--on);background:none;color:var(--on)}
-#next .big{flex:1 1 100%;min-height:58px;font-size:20px;font-weight:700}
-#next .alt{background:none;color:inherit;border:1px solid}
-#next .where2{font-weight:600;margin-bottom:6px}#next ol{margin:8px 0 0;padding-left:22px}#next a{color:inherit;font-weight:600}
-#next .bon{border-top:1px solid #a84a3a;margin-top:14px;padding-top:12px}#next .bon .row{margin-top:8px}
-#next .aft{margin-top:12px}
-#next select,#next .num{background:none;color:inherit;border:1px solid;border-radius:4px;height:44px;padding:0 8px;font-size:16px;max-width:100%}
-#next option{color:#000;background:#fff}
-#wait{margin-top:12px;background:var(--panel);border-radius:6px;padding:14px 18px}#wait .item:first-of-type{border-top:0}
-#wait button{border:1px solid var(--soft);background:none;border-radius:4px;padding:0 14px}
-@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:12px}.hero svg{order:2}.hero h1{font-size:28px;margin-bottom:4px}}
-</style>
-<header class="hero"><div class="wrap">
-<svg viewBox="0 0 600 440" role="img" aria-labelledby="pic"><title id="pic">A seafront hotel with 35 windows, one for each line of the 100% list. Finished lines are lit.</title>
-<circle cx="505" cy="82" r="38" fill="#ffd9a8"/><circle cx="491" cy="74" r="34" fill="#0b4f54"/>
-<path d="M0 330h600v110H0z" fill="#0c5f66"/><path d="M0 372h600v68H0z" fill="#e8c79c"/><path d="M0 372h600v9H0z" fill="#c9a479"/>
-<path d="M96 384h330l26 18H70z" fill="#a88560"/>
-<path d="M92 128h330v256H92z" fill="#f2715f"/><path d="M356 128h66v256h-66z" fill="#d95a4c"/>
-<path d="M80 116h354v14H80zM122 100h270v16H122z" fill="#ffd9c4"/>
-<path d="M222 26h70v74h-70z" fill="#ffd9c4"/><path d="M278 26h14v74h-14z" fill="#e8b59f"/><path d="M232 16h50v10h-50zM254 0h6v16h-6z" fill="#ffd9c4"/>
-<path d="M80 336h354v8H80z" fill="#ffd9c4"/><path d="M226 344h62v40h-62z" fill="#4a1f1c"/><path d="M255 344h4v40h-4z" fill="#ffd9c4"/>
-<g id="win"></g>
-<rect x="112" y="46" width="290" height="50" rx="4" fill="#052b2e"/><text id="sign" x="257" y="83" text-anchor="middle" font-family="Limelight,Georgia,serif" font-size="36" fill="#ffe38a">72.9%</text>
-<path d="M508 392c-8-70 2-120 16-168l9 3c-13 50-20 96-10 165z" fill="#5b3a2a"/>
-<path d="M528 226c-34-32-70-24-86 4 30-12 58-10 86-4zM528 226c-22-44-58-54-82-38 34 4 60 16 82 38zM528 226c4-46 36-62 62-52-30 8-46 24-62 52zM528 226c30-26 62-16 72 14-26-14-46-18-72-14zM528 226c-22 2-46 20-48 50 16-22 30-36 48-50zM528 226c22 6 40 28 38 58-10-26-20-42-38-58z" fill="#0f7a63"/>
-</svg>
-<div>
-<h1>GTA 6 100% plan</h1>
-<p class="soft" id="sum"></p>
-<div id="next" aria-live="polite"></div><div id="wait" hidden></div>
-</div></div></header>
-<style>
-nav{position:sticky;top:0;z-index:5;background:var(--deep)}
-nav .wrap{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;padding:12px 14px;color:var(--soft);text-decoration:none;border-bottom:4px solid transparent;font-weight:500}
-nav a[aria-current]{color:var(--ink);border-color:var(--coral)}
-main{padding-block:28px 60px}
-section>p{margin:8px 0 18px}
-details{border-top:1px solid var(--line)}
-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;cursor:pointer;list-style:none;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary b{font-size:18px;font-weight:600}summary .soft{font-size:15px}
-summary .gain{color:var(--lemon);font-weight:600;text-align:right}
-.why{background:var(--deep);padding:12px 14px;border-radius:4px;margin:0 0 6px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 0;border-top:1px solid #1d5b5e}
-.item .soft{font-size:15px}.item.done h3{color:var(--soft)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.step{width:44px;border:1px solid var(--line);background:var(--deep);border-radius:4px;font-size:22px;line-height:1;padding:0}
-.num{width:66px;height:44px;text-align:center;border:1px solid var(--line);background:var(--deep);border-radius:4px;font-size:16px}
-.of{min-width:52px}.tag{color:var(--lemon);font-weight:600}
-.bar{grid-column:1/-1;height:6px;background:var(--deep);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral)}
-.done .bar i{background:var(--lemon)}
-label.item{cursor:pointer}
-input[type=checkbox]{appearance:none;width:32px;height:32px;border:2px solid var(--soft);border-radius:4px;display:grid;place-items:center;margin:6px;cursor:pointer}
-input:checked{background:var(--lemon);border-color:var(--lemon)}
-input[type=checkbox]:checked::after{content:"";width:8px;height:15px;border:solid var(--on);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 36px}
-.grp{margin-top:26px}.grp h2{font-size:23px;margin-bottom:8px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-#q,#area{flex:1 1 220px;height:44px;border:1px solid var(--line);background:var(--deep);border-radius:4px;padding:0 12px;font-size:16px}
-.where{grid-column:1/-1;border:0}.where summary{padding:8px 0;color:var(--lemon);font-weight:600;display:block}
-.where .item{padding:8px 0}.where h4{margin:14px 0 2px;font-size:16px;color:var(--lemon);font-weight:600}
-.old{border:0;background:none;color:var(--soft);text-decoration:underline;padding:0 8px;font-size:15px}
-#next a.alt{display:inline-grid;place-items:center;min-height:44px;border-radius:4px;padding:0 16px;text-decoration:none}
-.item .mp{font-size:15px;padding:10px 4px}
-.item .hint{color:var(--ink);margin-top:4px}.item a{color:var(--lemon)}
-.chk{display:flex;align-items:center;gap:2px}
-#bot{position:sticky;bottom:0;background:var(--deep);padding:6px 0}
-#bot .wrap{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:12px}
-#bot button{border:1px solid var(--line);background:none;border-radius:4px;padding:0 14px}#bot button:disabled{opacity:.45}
-footer{font-size:14px;color:var(--soft);padding-bottom:28px}footer a{color:var(--ink)}
-</style>
-<nav aria-label="Sections"><div class="wrap"><a href="#plan">Next step</a><a href="#map">Map</a><a href="#areas">Go by area</a><a href="#list">100% list</a><a href="#challenges">Challenges</a><a href="#trophies">Platinum</a><a href="#cheats">Cheats and extras</a></div></nav>
-<main class="wrap">
-<section id="v-plan"><h2>Everything, in stages</h2><p class="soft">You do not need this list to play. The orange box works through it for you. Open a stage if you want to see or fix what is ticked.</p><div id="stages"></div></section>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GTA 6 100% plan</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#180a28"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="style.css?v=0534a810"></head><body>
+<div id="map"></div>
+<main id="sheet" tabindex="-1" hidden><button id="shx" aria-label="Close and go back to the map">&times;</button>
+<section id="v-plan"><h2>All stages</h2><p class="soft">You do not need this list to play. The Next step box on the map works through it for you. Open a stage if you want to see or fix what is ticked.</p><div id="stages"></div></section>
 <section id="v-areas" hidden><h2>Go by area</h2><p class="soft">Pick where you are in the game and clear what is there before you drive on. Ticking a place adds one to your count for you.</p>
 <div class="tools"><select id="area" aria-label="Area"></select><label class="chk"><input type="checkbox" id="hide" checked>Hide finished</label></div><div id="alist"></div></section>
-<section id="v-list" hidden><h2>All 35 lines</h2><p class="soft">Starting numbers come from your photos on 28 December. Tap + as you go, or type the number from the game.</p><div id="lines" class="two"></div></section>
-<section id="v-challenges" hidden><h2>All 80 challenges</h2><p class="soft">You need 70 for 100%. The ten marked Leave are the ones I would skip until after the Platinum.</p>
+<section id="v-list" hidden><h2>100% list</h2><p class="soft">Starting numbers come from your photos on 28 December. Tap + as you go, or type the number from the game.</p><div class="hero"><svg viewBox="70 0 380 400" role="img" aria-labelledby="pic"><title id="pic">A seafront hotel at sunset with 35 windows, one for each line of the 100% list. Finished lines are lit.</title>
+<defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#3b1a5c"/><stop offset=".5" stop-color="#c13c86"/><stop offset=".86" stop-color="#ff8a55"/></linearGradient></defs>
+<path fill="url(#sk)" d="M70 0h380v400H70z"/><circle cx="392" cy="306" r="62" fill="#ffd27a"/><path d="M70 344h380v56H70z" fill="#2a1240"/>
+<path d="M92 128h330v216H92z" fill="#4a1f5e"/><path d="M356 128h66v216h-66z" fill="#3a164c"/><path d="M80 116h354v14H80zM122 100h270v16H122z" fill="#ff6f9a"/><path d="M222 22h70v78h-70z" fill="#4a1f5e"/><path d="M254 0h6v22h-6z" fill="#ff6f9a"/><path d="M80 336h354v8H80z" fill="#ff6f9a"/>
+<g id="win"></g><rect x="112" y="46" width="290" height="50" rx="4" fill="#180a28"/><text id="sign" x="257" y="85" text-anchor="middle" font-family="Vice,Impact,sans-serif" font-size="42" fill="#ffc56b">0%</text></svg><div><b id="bigp"></b><p id="sum"></p></div></div><div id="lines" class="two"></div></section>
+<section id="v-challenges" hidden><h2>Challenges</h2><p class="soft">You need 70 for 100%. The ten marked Leave are the ones I would skip until after the Platinum.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search challenges" aria-label="Search challenges"><label class="chk"><input type="checkbox" id="todo">Only what is left</label></div><div id="chal" class="two"></div></section>
-<section id="v-trophies" hidden><h2>Platinum trophies</h2><p class="soft">You have <b id="tc"></b> of 55. The 12 story trophies are done and not listed here. The Platinum itself is the last one.</p><div id="troph" class="two"></div></section>
+<section id="v-trophies" hidden><h2>Platinum</h2><p class="soft">You have <b id="tc"></b> of 55. The 12 story trophies are done and not listed here. The Platinum itself is the last one.</p><div id="troph" class="two"></div></section>
 <section id="v-cheats" hidden><h2>Cheats and extras</h2><p class="soft">None of this counts for 100% or the Platinum. Unlocking a cheat is safe, but never switch one on: saving and trophies stop while it is active.</p><div id="cheat" class="two"></div></section>
-</main>
-<div id="map" hidden></div>
-<div id="bot"><div class="wrap"><span id="stat" class="soft" role="status">Connecting</span><button id="undo" disabled>Undo</button></div></div>
-<footer class="wrap"><p style="margin-bottom:12px"><button id="bk" style="background:none;border:1px solid var(--line);border-radius:4px;padding:0 14px">Copy a backup</button> <button id="rs" style="background:none;border:1px solid var(--line);border-radius:4px;padding:0 14px">Restore a backup</button></p><p id="upd">Site last updated 31 December 2026, 17:15.</p><p>The percentage uses the line weights published by <a href="https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist">GTABase</a>. It was checked against your game on 31 December. Guide facts from <a href="https://www.powerpyx.com/gta-6-100-completion-checklist-guide/">PowerPyx</a>, <a href="https://timesaver.gg/blog/gta-6-trophy-list">Timesaver</a> and <a href="https://duuro.net/blog/gta-6-drone-races">Duuro</a>. Places from <a href="https://nomissables.com/guides/gta-6-gang-operations-locations/">No Missables</a>, <a href="https://www.theclick.gg/gta-6-smash-and-grab-locations/">The Click</a>, <a href="https://paradrew.com/en/gta-6/map/banks/">Paradrew</a>, <a href="https://allthings.how/gta-6/map/stick-up/">AllThings.How</a>, <a href="https://gtaculture.com/collectibles/gta-6-underwater-discoveries">GTA Culture</a> and <a href="https://gtaplaybook.com/gta6/answers/luxury-watches/">GTA Playbook</a>. Always go by the game if a number differs.</p><p style="margin-top:12px">Map data from <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map (fbritoferreira)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed here: map pictures recoloured and made smaller, places regrouped and linked to this plan. More pins, hints and codes from <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap (jeanropke)</a>. Map drawing by <a href="https://maplibre.org">MapLibre</a>, icons by <a href="https://lucide.dev">Lucide</a>. A fan page, not connected to Rockstar Games or Take-Two.</p></footer>
+
+<footer><p style="margin-bottom:12px"><button id="bk" style="background:none;border:1px solid var(--line);border-radius:4px;padding:0 14px">Copy a backup</button> <button id="rs" style="background:none;border:1px solid var(--line);border-radius:4px;padding:0 14px">Restore a backup</button></p><p id="upd">Site last updated 31 December 2026, 18:15.</p><p>Tower shapes and heights from <a href="https://map.gtadb.org">GTADB.ORG</a>, CC BY 4.0, simplified here. Other building heights are guesses, and big city blocks are split up by guess. Photos load from Open GTA 6 Map. <a href="old/">Open the old look</a>.</p><p>The percentage uses the line weights published by <a href="https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist">GTABase</a>. It was checked against your game on 31 December. Guide facts from <a href="https://www.powerpyx.com/gta-6-100-completion-checklist-guide/">PowerPyx</a>, <a href="https://timesaver.gg/blog/gta-6-trophy-list">Timesaver</a> and <a href="https://duuro.net/blog/gta-6-drone-races">Duuro</a>. Places from <a href="https://nomissables.com/guides/gta-6-gang-operations-locations/">No Missables</a>, <a href="https://www.theclick.gg/gta-6-smash-and-grab-locations/">The Click</a>, <a href="https://paradrew.com/en/gta-6/map/banks/">Paradrew</a>, <a href="https://allthings.how/gta-6/map/stick-up/">AllThings.How</a>, <a href="https://gtaculture.com/collectibles/gta-6-underwater-discoveries">GTA Culture</a> and <a href="https://gtaplaybook.com/gta6/answers/luxury-watches/">GTA Playbook</a>. Always go by the game if a number differs.</p><p style="margin-top:12px">Map data from <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map (fbritoferreira)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed here: map pictures recoloured and made smaller, places regrouped and linked to this plan. More pins, hints and codes from <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap (jeanropke)</a>. Map drawing by <a href="https://maplibre.org">MapLibre</a>, icons by <a href="https://lucide.dev">Lucide</a>. A fan page, not connected to Rockstar Games or Take-Two.</p></footer></main>
+<div id="dock"><nav aria-label="Pages"><a href="#map">Map</a><a href="#list">100% list</a><a href="#challenges">Challenges</a><a href="#trophies">Platinum</a><a href="#areas">Areas</a><a href="#plan">All stages</a><a href="#cheats">Extras</a></nav><button id="undo" disabled>Undo</button><span id="stat" role="status">Loading</span></div>
+<div id="home"><div id="next" aria-live="polite"></div><div id="wait" hidden></div></div>
 <script>
 // Ticks are saved on this device only.
 const SEED={"p-l-crowex-ambassador-casa-guardia":2,"p-l-b-g-ark-royal-ashore-saber-facility":2,"p-l-crowex-octane-midas":2,"m-model-02e19879":2,"m-model-04ce68ac":2,"m-model-067bc037":2,"m-model-08852855":2,"m-model-0aaa8b43":2,"m-model-0bba2261":2,"m-model-1044926f":2,"m-model-11cbc051":2,"m-model-14d69010":2,"m-model-16186345":2,"m-model-1677cbb9":2,"m-model-16c43d15":2,"m-model-17b17bf8":2,"m-model-17df5ec2":2,"m-model-194c4397":2,"m-model-1aba13b5":2,"m-model-1b8165d3":2,"m-model-258c9364":2,"m-model-270b486f":2,"m-model-2a083060":2,"m-model-2d6d913b":2,"m-model-2ef89e46":2,"m-model-32b91ae8":2,"m-model-32e37f93":2,"m-model-33f2dea5":2,"m-model-34cfa6fa":2,"m-model-36848602":2,"m-model-3944d5a0":2,"m-model-39d6779e":2,"m-model-39da2754":2,"m-model-39dd8bb8":2,"m-model-3adb9758":2,"m-model-3c4e2113":2,"m-model-3c7261b2":2,"m-model-3d961290":2,"m-model-3dee5eda":2,"m-model-3fc5d440":2,"m-model-44623884":2,"m-model-4543b74d":2,"m-model-45d56ada":2,"m-model-462fe277":2,"m-model-47bbcf2e":2,"m-model-4912da6a":2,"m-model-4b70d427":2,"m-model-4dc079d7":2,"m-model-4e393796":2,"m-model-4e4efe36":2,"m-model-4ee74355":2,"m-model-50a8bee2":2,"m-model-5255a737":2,"m-model-52db01e0":2,"m-model-56cdee7d":2,"m-model-56d42971":2,"m-model-58e49664":2,"m-model-5d0aac8f":2,"m-model-65ec9656":2,"m-model-6882fa73":2,"m-model-69f61675":2,"m-model-6e132b60":2,"m-model-7074f39d":2,"m-model-70cb15b3":2,"m-model-7324e3d9":2,"m-model-734c5e50":2,"m-model-737daec2":2,"m-model-7836ce2f":2,"m-model-78529595":2,"m-model-794cb30c":2,"m-model-7b8ab45f":2,"m-model-7c0d5fbd":2,"m-model-7eaac5f4":2,"m-model-81634188":2,"m-model-81e38f7f":2,"m-model-831a21d5":2,"m-model-8332a49a":2,"m-model-8777ee43":2,"m-model-8a6354b8":2,"m-model-8a7c7ac3":2,"m-model-8c0b8052":2,"m-model-8c308d16":2,"m-model-8cf5cae1":2,"m-model-8e08ec82":2,"m-model-8ef5e388":2,"m-model-91ca96ee":2,"m-model-928c8bbc":2,"m-model-9628879c":2,"m-model-97e55d11":2,"m-model-98f65a5e":2,"m-model-9d0450ca":2,"m-model-a42fc3a5":2,"m-model-a4d99b7d":2,"m-model-a5325278":2,"m-model-a6a7128a":2,"m-model-a774b5a6":2,"m-model-a7ede74d":2,"m-model-ab092c04":2,"m-model-ac33179c":2,"m-model-ae2cc02a":2,"m-model-ae679517":2,"m-model-afbb2ca4":2,"m-model-b12314e0":2,"m-model-b822a1aa":2,"m-model-b8e2ae18":2,"m-model-b98738f8":2,"m-model-ba5334ac":2,"m-model-c1e908d2":2,"m-model-c2974024":2,"m-model-c29f8f4e":2,"m-model-ca495705":2,"m-model-cb84df29":2,"m-model-cf37bcc3":2,"m-model-cfb3870c":2,"m-model-cff986eb":2,"m-model-d09e6bcd":2,"m-model-d2389392":2,"m-model-d3be5f0c":2,"m-model-d4ae63d9":2,"m-model-d7278283":2,"m-model-d757d97d":2,"m-model-d77e5276":2,"m-model-d7c7b446":2,"m-model-ddc0337e":2,"m-model-de05fb87":2,"m-model-e1b7c320":2,"m-model-e2234987":2,"m-model-e3788bb1":2,"m-model-e550775b":2,"m-model-e593f7e3":2,"m-model-e5ba6858":2,"m-model-e8ee6ce3":2,"m-model-ea6a047f":2,"m-model-edd516c6":2,"m-model-f26ceff9":2,"m-model-f38c4245":2,"m-model-f3a5f200":2,"m-model-f4e1aa15":2,"m-model-f8c2e0e7":2,"m-model-f8d48e7a":2,"m-model-fc878c91":2,"m-model-fd128dfd":2,"m-model-fdaebf27":2,"m-model-fefd644f":2,"m-model-ff2cd77b":2,"m-animal-iguana_green":2,"m-animal-deer_whitetailed":2,"m-animal-boar_wild":2,"m-animal-spadefish_atlantic":2,"m-animal-mackerel_atlanticspanish":2,"m-animal-grouper_black":2,"m-animal-catfish_channel":2,"m-animal-snook_common":2,"m-animal-parrotfish_stoplight":2,"m-animal-snapper_yellowtail":2,"m-animal-dog_belgianmalinois":2,"m-animal-dog_frenchbulldog":2,"m-animal-dog_yorkshireterrier":2,"m-animal-egret_great":2,"m-J-waink_peewees_billboard_leonard_county":2,"m-J-waink_peewees_billboard_lummox_county":2,"m-J-waink_peewees_billboard_mariana_county":2,"m-J-waink_peewees_billboard_vice_dale_county":2,"m-card-delights-002":2,"m-card-delights-005":2,"m-card-liberty-city-penetrators-019":2,"m-card-liberty-city-penetrators-025":2,"m-card-los-santos-corkers-004":2,"m-card-los-santos-corkers-012":2,"m-card-los-santos-corkers-013":2,"m-card-los-santos-corkers-033":2,"m-card-los-santos-panic-004":2,"m-card-right-wing-004":2,"m-card-right-wing-014":2,"m-card-right-wing-025":2,"m-card-right-wing-035":2,"m-card-vice-city-narcos-009":2,"m-card-vice-city-narcos-016":2,"m-collectible-card-042":2,"m-collectible-card-051":2,"m-collectible-card-076":2,"m-collectible-card-092":2,"m-hidden-package-001":2,"m-hidden-package-013":2,"m-meditation-001":2,"m-meditation-002":2,"m-meditation-003":2,"m-meditation-004":2,"m-meditation-005":2,"m-meditation-006":2,"m-meditation-007":2,"m-meditation-008":2,"m-meditation-009":2,"m-meditation-010":2,"m-meditation-011":2,"m-waink-landmark-003":2,"m-waink-sculpture-016":2,"m-stunt-jump-033":2,"m-stunt-jump-036":2,"m-stunt-jump-043":2,"m-stunt-jump-125":2,"m-stunt-jump-128":2,"m-basketball-092":2,"m-stunt-jump-058":2,"m-stunt-jump-059":2,"m-stunt-jump-062":2,"m-stunt-jump-075":2,"m-stunt-jump-098":2,"m-stunt-jump-110":2,"m-under-the-bridge-043":2,"m-under-the-bridge-066":2,"m-under-the-bridge-135":2,"m-under-the-bridge-197":2,"m-ahol-street-art-028":2,"games":4,"s-start-bang-for-your-buck-on-an-arcade-machine":1,"s-start-time-jackers-rewind-on-the-tv-at-home":1};
@@ -383,14 +283,14 @@ $('#chal').innerHTML=groups(CH,'c');$('#cheat').innerHTML=groups(CTI,'x');$('#tr
 $('#alist').innerHTML=AR.map((n,i)=>`<div data-a2="${i}" hidden class="two">${Object.keys(TY).map(y=>{const P=PL.filter(o=>o.a===i&&o.y===y);return P.length?`<div class="grp"><h2>${TY[y][0]}</h2>${P.map(o=>place(o,'a'+i)).join('')}</div>`:''}).join('')}</div>`).join('');
 $('#area').innerHTML=AR.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');
 try{const a=localStorage.getItem(KEY+'area');if(a in AR)$('#area').value=a}catch{}
-$('#win').innerHTML=L.map((l,i)=>{const x=108+(i%7)*45,y=140+Math.floor(i/7)*39;return`<g><rect x="${x}" y="${y}" width="30" height="28" fill="#4a1f1c"/><rect data-w="${l[0]}" x="${x}" width="30" fill="#ffe38a"/><path d="M${x+14} ${y}h2v28h-2z" fill="#f2715f"/><path d="M${x-3} ${y+28}h36v4h-36z" fill="#ffd9c4"/><title>${esc(l[1])}</title></g>`}).join('');
+$('#win').innerHTML=L.map((l,i)=>{const x=108+(i%7)*45,y=140+Math.floor(i/7)*39;return`<g><rect x="${x}" y="${y}" width="30" height="28" fill="#22102f"/><rect data-w="${l[0]}" x="${x}" width="30" fill="#ffc56b"/><path d="M${x+14} ${y}h2v28h-2z" fill="#4a1f5e"/><path d="M${x-3} ${y+28}h36v4h-36z" fill="#ff6f9a"/><title>${esc(l[1])}</title></g>`}).join('');
 function paint(){
  for(const e of document.querySelectorAll('[data-k]')){const k=e.dataset.k,m=LM.get(k)[2],v=val(k),n=e.querySelector('.num');if(n&&n!==document.activeElement)n.value=v;e.querySelector('.of').textContent=m===1?'Done':n?'of '+m:v+' of '+m;e.querySelector('.bar i').style.width=frac(k)*100+'%';e.classList.toggle('done',ok(k))}
  for(const e of document.querySelectorAll('[data-t]')){const d=on(e.dataset.t);e.querySelector('input').checked=d;e.classList.toggle('done',d)}
  for(const r of document.querySelectorAll('[data-w]')){const i=L.findIndex(l=>l[0]===r.dataset.w),h=28*frac(r.dataset.w),y=140+Math.floor(i/7)*39;r.setAttribute('height',h);r.setAttribute('y',y+28-h);r.setAttribute('opacity',ok(r.dataset.w)?1:.55)}
  const pc=L.reduce((a,l)=>a+l[4]*frac(l[0]),0),d=L.filter(l=>ok(l[0])).length;
  $('#sign').textContent=(d===35?100:Math.min(99.9,pc)).toFixed(d===35?0:1)+'%';
- $('#sum').textContent=`${d} of 35 lines finished, so ${d} windows are fully lit. ${35-d} to go.`;
+ $('#bigp').textContent=$('#sign').textContent;$('#sum').textContent=`${d} of 35 lines finished, so ${d} windows are lit. ${35-d} to go.`;
  S.forEach((s,i)=>{const e=document.querySelector(`[data-s="${i}"]`),g=new Set(s[2].filter(k=>LM.has(k)));if(i===3)g.add('rgold');if(i===5)g.add('drone');let w=0;g.forEach(k=>w+=LM.get(k)[4]*(1-frac(k)));const left=s[2].filter(k=>!ok(k)).length;e.querySelector('.gain').textContent=w>.04?w.toFixed(1)+'% left':'';e.querySelector('.left').textContent=left?left+(left===1?' thing left':' things left'):'Finished'});
  next();filt();areas();self.GMAP?.paint();
 }
@@ -449,11 +349,11 @@ function guide(b){const g=b.dataset.g,id=b.dataset.id,wi=(V['u-now']||0)-1;
  else if(g==='wgo')set('u-now',+id+1);else if(g==='wback')set('u-now',0);
  else if(g==='wdone'){const W=WT[wi],n=V['u-'+W[0]]||0;if(n+1>=W[3].length){set(W[0],1);if(WT.every(w=>on(w[0])))set('t-strangers-freaks',1,2);set('u-now',0,2)}else{set('u-'+W[0],n+1);if(wi===0)set('u-now',0,2)}}
  else if(g==='unskip'){let f=true;for(const k of Object.keys(V))if(k.startsWith('u-skip-')&&V[k]){set(k,0,f?true:2);f=false}}
- if(['fin','step','skip','one','wgo','wdone','wback'].includes(g)&&$('#next').getBoundingClientRect().top<0)$('#next').scrollIntoView()}
+ if(['fin','step','skip','one','wgo','wdone','wback'].includes(g))$('#mb')?.scrollTo(0,0)}
 function filt(){const q=$('#q').value.trim().toLowerCase(),o=$('#todo').checked;for(const g of document.querySelectorAll('#chal [data-g]')){let n=0;for(const e of g.querySelectorAll('[data-t]')){const h=(q&&!e.textContent.toLowerCase().includes(q))||(o&&on(e.dataset.t));e.hidden=h;n+=!h}g.hidden=!n}}
 // saving
 let db=null,ready=false;const hist=[],q=new Map(),busy=new Set();
-const stat=s=>$('#stat').textContent=s;
+let stT;const stat=s=>{const e=$('#stat');e.textContent=s;e.classList.toggle('on',!!s);clearTimeout(stT);stT=setTimeout(()=>e.classList.remove('on'),5000)};
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch{}};
 async function push(id){if(!db||busy.has(id)||!q.has(id))return;busy.add(id);const v=q.get(id);q.delete(id);stat('Saving');try{await db.doc('progress/'+id).set({v});keepQ();stat(q.size?'Saving':'Saved and synced')}catch(e){if(!q.has(id))q.set(id,v);stat('Not saved yet. Check your connection');setTimeout(()=>{busy.delete(id);push(id)},5000);return}busy.delete(id);push(id)}
 const keepQ=()=>{try{localStorage.setItem(KEY+'q',JSON.stringify([...q]))}catch{}};
@@ -485,19 +385,22 @@ $('#rs').onclick=()=>{if(!ready)return;const t=prompt('Paste your backup here');
 // ---- map ----
 const now=()=>{const wi=(V['u-now']||0)-1,W=WT[wi]&&!on(WT[wi][0])?WT[wi]:null;if(W)return{id:W[0]};const c=pick();return c?{id:c.j.id,k:c.j.k}:null};
 self.PLAN={raw,mark,mk,val,now,ok,bump,line:k=>LM.get(k),v:id=>V[id]||0,isPlace:id=>PM.has(id),pct:()=>$('#sign').textContent,ready:()=>ready,area:id=>{const o=PM.get(id);return o?AR[o.a]:''},note:id=>TM.get(id)?.w||'',name:nm,code};
-let mapGo;
-function map(open){const m=$('#map');if(open===!m.hidden)return open&&self.GMAP?.go(location.hash.slice(5));m.hidden=!open;document.documentElement.classList.toggle('maps',open);
- if(!open){$('#wait').before($('#next'));return}
- if(self.GMAP){GMAP.open(location.hash.slice(5));return}
- m.innerHTML='<p class="mload">Loading the map</p>';mapGo||=import('./map.js').then(x=>x.start(m)).then(()=>{if(!m.hidden)GMAP.open(location.hash.slice(5))}).catch(e=>{mapGo=null;console.error(e);m.innerHTML='<p class="mload">The map did not load. Check your connection, then try again.<br><a href="#plan">Back to the plan</a></p>'})}
-function route(){map(/^#map(\/|$)/.test(location.hash));if(!$('#map').hidden)return;const h=['plan','areas','list','challenges','trophies','cheats'].includes(location.hash.slice(1))?location.hash.slice(1):'plan';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+h;for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
-addEventListener('hashchange',()=>{const w=!$('#map').hidden;route();if(!$('#map').hidden)return;if(['','#plan'].includes(location.hash))return scrollTo(0,0);const n=document.querySelector('main>section:not([hidden])');scrollTo(0,n.getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight)});
+const PAGES=['list','challenges','trophies','areas','plan','cheats'];
+import('./map.js?v=0534a810').then(x=>x.start($('#map'))).then(()=>GMAP.open(/^#map\//.test(location.hash)?location.hash.slice(5):'')).catch(e=>{console.error(e);$('#map').innerHTML='<p class="mload">The map did not load. Check your connection, then refresh the page.</p>'});
+$('#map').innerHTML='<p class="mload">Loading the map</p>';
+function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'',sh=$('#sheet');sh.hidden=!p;
+ for(const s of document.querySelectorAll('#sheet>section'))s.hidden=s.id!=='v-'+p;
+ for(const a of document.querySelectorAll('#dock nav a'))a.getAttribute('href')==='#'+(p||'map')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ if(p){sh.scrollTop=0;sh.focus({preventScroll:true})}}
+addEventListener('hashchange',()=>{route();if(/^#map\//.test(location.hash))self.GMAP?.go(location.hash.slice(5))});
+$('#shx').onclick=()=>location.hash='#map';
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)location.hash='#map'});
 V={...SEED};try{V={...SEED,...JSON.parse(localStorage.getItem(KEY))}}catch{}
 try{for(const[k,v]of JSON.parse(localStorage.getItem(KEY+'q'))||[])q.set(k,v)}catch{}
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&!db)try{V={...SEED,...JSON.parse(e.newValue)};paint()}catch{}});
 paint();
 const clean=(id,v)=>(LM.has(id)&&!der[id]||TM.has(id)||/^[um]-/.test(id))&&Number.isFinite(v)&&v>=0;
-const offline=()=>{if(!ready){ready=true;stat('Saved on this device')}};
+const offline=()=>{if(!ready){ready=true;stat('')}};
 // once: the counts are set to the game's own 100% screen, 30 December 2026. Undo puts the old ones back
 if(!V['u-game1230']){let f=true;for(const[k,v]of Object.entries({"gang": 17, "bank": 5, "pay": 3, "smash": 11, "stick": 18, "vault": 2, "kenton": 5, "cards": 0, "waink": 6, "water": 6, "mags": 8, "med": 15, "flam": 0, "play": 0, "style": 3, "race": 1, "rgold": 0, "range": 0, "games": 4, "pool": 0, "golf": 0, "hoops": 1, "drone": 0, "stunt": 15, "bret": 1, "veh": 170, "wpn": 50, "anim": 15}))if(LM.has(k)&&!der[k]&&val(k)!==v){set(k,v,f?true:2);f=false}const G=new Set(["p-g-m7-compound", "p-g-weed-grow", "p-g-sunrise-rv-park", "p-g-fishing-shacks", "p-g-irons-building-supply", "p-g-farm-fix-meth-lab", "p-g-biker-hideout", "p-g-janjak-s-garage", "p-g-sound4sound-studio", "p-g-saber-shipping-yard", "p-g-saber-shipping-facility", "p-g-casa-guardia", "p-g-leonida-carrier-warehouse", "p-g-gas-station-meth-front", "p-g-chatfield-storage-logistics", "p-g-carter-mining-boathouse", "p-g-cigar-import-front"]);for(const id of PM.keys())if(id.startsWith('p-g-')){const w=G.has(id)?raw(id)||2:0;if(raw(id)!==w){set(id,w,f?true:2);f=false}}set('u-game1230',1,false)}
 // once: extra gang places had been counted, and watches at cleared operations were not ticked
@@ -513,5 +416,4 @@ route();
 })();
 }
 </script>
-</body>
-</html>
+</body></html>
