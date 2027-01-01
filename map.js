@@ -24,6 +24,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(U))}catch{}};
 // p[11]: pins that share one tick, like every copy of a magazine or every spot for one animal
 const sk=p=>'m-'+(p[11]||p[0]);
 const st=p=>p[8]?PLAN.raw(p[8]):PLAN.v(sk(p))||(p[11]?PLAN.v('m-'+p[0]):0);
+// background place names, left out where a real pin is showing on the same spot
+const spot=p=>Math.round(p[2])+','+Math.round(p[3]),isPl=p=>C[p[1]][0]==='place';
+const amb=on=>fc(P.filter(p=>AMB.has(C[p[1]][0])&&!on.has(spot(p))).map(p=>feat('Point',ll(X(p),Y(p)),{n:p[4],id:byId.get(p[0]),c:C[p[1]][3]})));
 const maybe=p=>p[9]&4;
 // once 10 No Flusher tags are scanned the game will not let you scan the other 5
 const tag=p=>p[0].startsWith('J-waink_no_flusher'),dead=p=>tag(p)&&!st(p)&&P.filter(x=>tag(x)&&st(x)).length>=10;
@@ -134,7 +137,7 @@ function layers(){
  map.addLayer({id:'cln',type:'symbol',source:'pins',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':F,'text-size':14,'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#ffc56b'}});
  map.addLayer({id:'pname',type:'symbol',source:'pins',minzoom:8.6,filter:['!',['has','point_count']],layout:{'text-field':['get','n'],'text-font':F,'text-size':13,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':1.25,'text-justify':'auto','text-max-width':9,'text-optional':true},paint:{'text-color':'#fff4ea','text-halo-color':'#2a0b1f','text-halo-width':2}});
  map.addLayer({id:'pin',type:'symbol',source:'pins',filter:['!',['has','point_count']],layout:{'icon-image':['get','i'],'icon-size':['interpolate',['linear'],['zoom'],4,.62,7,.9,9,.9,10.5,.8,12,.78],'icon-allow-overlap':true,'symbol-sort-key':['get','s']},paint:{'icon-opacity':['case',['get','u'],.5,1]}});
- map.addSource('amb',{type:'geojson',data:fc(P.filter(p=>AMB.has(C[p[1]][0])).map(p=>feat('Point',ll(X(p),Y(p)),{n:p[4],id:byId.get(p[0]),c:C[p[1]][3]})))});map.addLayer({id:'ambd',type:'circle',source:'amb',minzoom:9.2,paint:{'circle-radius':['interpolate',['linear'],['zoom'],9.2,2.5,13,6],'circle-color':['get','c'],'circle-stroke-color':'#2a0b1f','circle-stroke-width':1.5}});map.addLayer({id:'amb',type:'symbol',source:'amb',minzoom:9.4,layout:{'text-field':['get','n'],'text-font':F,'text-size':['interpolate',['linear'],['zoom'],9.4,12.5,13,17],'text-variable-anchor':['left','right','top'],'text-radial-offset':.7,'text-max-width':9,'text-padding':4},paint:{'text-color':'#fff','text-halo-color':'#000','text-halo-width':1.8}},'cl');
+ map.addSource('amb',{type:'geojson',data:amb(new Set)});map.addLayer({id:'ambd',type:'circle',source:'amb',minzoom:9.2,paint:{'circle-radius':['interpolate',['linear'],['zoom'],9.2,2.5,13,6],'circle-color':['get','c'],'circle-stroke-color':'#2a0b1f','circle-stroke-width':1.5}});map.addLayer({id:'amb',type:'symbol',source:'amb',minzoom:9.4,layout:{'text-field':['get','n'],'text-font':F,'text-size':['interpolate',['linear'],['zoom'],9.4,12.5,13,17],'text-variable-anchor':['left','right','top'],'text-radial-offset':.7,'text-max-width':9,'text-padding':4},paint:{'text-color':'#fff','text-halo-color':'#000','text-halo-width':1.8}},'cl');
  map.addLayer({id:'town',type:'symbol',source:'towns',minzoom:4.6,maxzoom:7.5,filter:['any',['!',['in',['get','n'],['literal',['Vice City','Vice Beach']]]],['<',['zoom'],6]],layout:{'text-field':['get','n'],'text-font':['Vice'],'text-transform':'uppercase','text-size':['interpolate',['linear'],['zoom'],3.5,13,7,24],'text-offset':[0,-1.5],'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#fff4ea','text-halo-color':'#2a0b1f','text-halo-width':3}});
  map.addLayer({id:'meas',type:'line',source:'meas',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#ffc56b','line-width':4}});
  map.addLayer({id:'measp',type:'circle',source:'meas',filter:['==',['geometry-type'],'Point'],paint:{'circle-color':'#ffc56b','circle-radius':6,'circle-stroke-color':'#2a0b1f','circle-stroke-width':3}});
@@ -161,7 +164,8 @@ function visible(){
 function paint(){
  if(!map)return;vis=visible();if(!q)vis=vis.filter(p=>!dead(p)||extra.includes(p));
  const np=nowPins(),top=new Set(np.length<5?np:[]);
- const f=vis.map(p=>{const d=st(p)>0;return feat('Point',ll(X(p),Y(p)),{u:!!maybe(p),id:byId.get(p[0]),i:(d?'d':'k')+p[1],n:p[4],s:top.has(p)?3:d?0:C[p[1]][2]===0?2:1})});
+ const real=new Set(vis.filter(p=>!isPl(p)).map(spot)),shown=vis.filter(p=>!isPl(p)||!real.has(spot(p))||extra.includes(p));map.getSource('amb').setData(amb(new Set(shown.map(spot))));
+ const f=shown.map(p=>{const d=st(p)>0;return feat('Point',ll(X(p),Y(p)),{u:!!maybe(p),id:byId.get(p[0]),i:(d?'d':'k')+p[1],n:p[4],s:top.has(p)?3:d?0:C[p[1]][2]===0?2:1})});
  map.getSource('pins').setData(fc(f));map.getSource('heat').setData(fc(U.heat?f:[]));
  map.setLayoutProperty('heat','visibility',U.heat?'visible':'none');for(const l of['cl','cln'])map.setLayoutProperty(l,'visibility',U.heat?'none':'visible');map.setLayoutProperty('pin','visibility',U.heat?'none':'visible');
  for(const b of box.querySelectorAll('[data-pre]'))b.classList.toggle('on',!q&&b.dataset.pre===U.pre);
