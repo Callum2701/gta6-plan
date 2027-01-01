@@ -107,7 +107,7 @@ function style(){
 }
 const bcol=c=>['interpolate',['linear'],['get','m'],4,c.b[0],22,c.b[1],80,c.b[2],210,c.b[3]];
 const sky=c=>({'sky-color':c.sky[0],'horizon-color':c.sky[1],'fog-color':c.sky[2],'sky-horizon-blend':.75,'horizon-fog-blend':.6,'fog-ground-blend':.75,'atmosphere-blend':0});
-const tiles=()=>[new URL(`tiles/${look()}/{z}/{x}/{y}.webp`,document.baseURI).href.replace(/%7B/g,'{').replace(/%7D/g,'}')];
+const tiles=()=>[new URL(`tiles/${look()}/{z}/{x}/{y}.webp?v=4`,document.baseURI).href.replace(/%7B/g,'{').replace(/%7D/g,'}')];
 function recolour(){const c=TH[look()],m=map,p=(l,k,v)=>m.setPaintProperty(l,k,v);p('sea','background-color',c.sea);p('land','fill-color',c.land);const B=m.getSource('base'),t=tiles();if(B.tiles[0]!==t[0])B.setTiles(t);p('r3','line-color',c.rd[3]);p('c3','line-color',c.rc);p('bx','fill-extrusion-color',bcol(c));m.setLight({anchor:'map',color:c.light,intensity:c.li,position:[1.4,262,52]});m.setSky(sky(c));
  for(const k of['town','hood','cty']){p(k,'text-color',k==='hood'?c.hood:c.txt);p(k,'text-halo-color',c.halo)}
  for(const k of['n0','n1','n2','amb']){p(k,'text-color',c.place);p(k,'text-halo-color',c.ph)}}
